@@ -1,0 +1,46 @@
+@font-face {
+  font-family: "CSU Avva Shenouda Local";
+  src: url("./fonts/CSUAvvaShenouda-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noto Sans Coptic Local";
+  src: url("./fonts/NotoSansCoptic-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Coptic Automatic";
+  src: url("./fonts/CSUAvvaShenouda-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0300-036F, U+03E2-03EF, U+2C80-2CFF;
+}
+
+@font-face {
+  font-family: "Coptic Automatic Fallback";
+  src: url("./fonts/NotoSansCoptic-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0300-036F, U+03E2-03EF, U+2C80-2CFF;
+}
+
+/* The game uses these variables for its body, heading and Arabic fonts. */
+html.antialiased {
+  --font-sans: "Coptic Automatic", "Coptic Automatic Fallback", "Source Sans 3", "IBM Plex Sans Arabic", sans-serif;
+  --font-display: "Coptic Automatic", "Coptic Automatic Fallback", "Fraunces", "Times New Roman", serif;
+  --font-hymn: "Coptic Automatic", "Coptic Automatic Fallback", "Amiri", "Noto Naskh Arabic", serif;
+  --font-coptic: "CSU Avva Shenouda Local", "Noto Sans Coptic Local", "Noto Sans Coptic", serif;
+}
+
+/* Use lang="cop" or .coptic-text for Unicode Coptic content. */
+:lang(cop), .coptic-text {
+  font-family: "CSU Avva Shenouda Local", "Noto Sans Coptic Local", "Noto Sans Coptic", serif;
+}
