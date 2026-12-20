@@ -1,0 +1,61 @@
+:root {
+  --color-umber: #f3eddf;
+  --color-panel: #fffdf7;
+  --color-ivory: #28271f;
+  --color-sand: #716d60;
+  --color-gold: #762b32;
+  --color-line: #ded3bb;
+  --color-wine: #762b32;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --color-umber: #171b18;
+  --color-panel: #202722;
+  --color-ivory: #f3eddf;
+  --color-sand: #b6b09e;
+  --color-gold: #d9b866;
+  --color-line: #3a4339;
+  --color-wine: #762b32;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-umber: #171b18;
+    --color-panel: #202722;
+    --color-ivory: #f3eddf;
+    --color-sand: #b6b09e;
+    --color-gold: #d9b866;
+    --color-line: #3a4339;
+    --color-wine: #762b32;
+    color-scheme: dark;
+  }
+}
+
+html.antialiased {
+  --font-sans: "Coptic Automatic", "Coptic Automatic Fallback", "Inter", system-ui, sans-serif;
+  --font-display: "Coptic Automatic", "Coptic Automatic Fallback", "Newsreader", Georgia, serif;
+}
+
+body {
+  background-image: radial-gradient(ellipse at 50% 0, rgb(162 122 54 / 8%), transparent 48%);
+}
+
+body > main {
+  max-width: none;
+}
+
+.bg-wine.text-ivory {
+  color: #fffaf0;
+}
+
+/* Preserve the bundled decorative SVG for React hydration. */
+body > main > header > div:first-child > svg {
+  background: url("../church-emblem-new.png") center / cover no-repeat;
+  border-radius: 50%;
+}
+
+body > main > header > div:first-child > svg > * {
+  display: none;
+}
