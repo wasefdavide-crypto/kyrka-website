@@ -7,7 +7,7 @@
   <meta name="description" content="St. Antonius och St. Kirellos koptisk-ortodoxa kyrka i Norrköping.">
   <title>St. Antonius &amp; St. Kirellos</title>
   <link rel="icon" href="assets/church-logo.png" type="image/png">
-  <link rel="stylesheet" href="styles.css?v=20261225">
+  <link rel="stylesheet" href="styles.css?v=20261226">
 </head>
 <body>
   <aside class="sidebar" id="sidebar">
@@ -44,6 +44,8 @@
         <a href="#kyrillos-liturgi">Den helige Kyrillos liturgi</a>
       </div>
       <a class="nav-link" href="#kalender" data-i18n="calendar">Samlingar &amp; kalender</a>
+      <a class="nav-link" href="#koptiska-kalendern" data-i18n="copticCalendar">Koptiska kalendern</a>
+      <a class="nav-link" href="#synaxarium" data-i18n="synaxarium">Synaxarium</a>
       <button class="nav-group-title" type="button" aria-expanded="false" data-i18n="community">Gemenskap <span>+</span></button>
       <div class="nav-submenu">
         <a href="#sunday-school">Söndagsskola</a><a href="#ungdom">Ungdom</a><a href="#kor">Kyrkokör</a>
@@ -93,6 +95,15 @@
       </div>
     </section>
 
+    <section class="coptic-today" id="koptiska-kalendern" aria-labelledby="coptic-today-heading">
+      <div>
+        <p class="kicker" data-i18n="copticCalendar">Koptiska kalendern</p>
+        <h2 id="coptic-today-heading" data-i18n="copticToday">Dagens koptiska datum</h2>
+        <p class="coptic-today-date" id="todayCopticDate"></p>
+        <p class="coptic-gregorian" id="todayGregorianDate"></p>
+      </div>
+      <a class="button button-gold" href="#synaxarium" id="readTodaySynaxarium" data-i18n="readSynaxarium">Läs dagens synaxarium →</a>
+    </section>
     <section class="quote-strip">
       <p data-i18n="quote">“Vi samlas för att be, lära och växa tillsammans i Kristus.”</p>
     </section>
@@ -171,7 +182,7 @@
     </section>
 
     <section class="section" id="kalender">
-      <div class="section-heading split"><div><p class="kicker">Samlingar &amp; kalender</p><h2>Det här händer.</h2></div><div><strong id="copticDate"></strong><p id="gregorianDate"></p></div></div>
+      <div class="section-heading split"><div><p class="kicker">Samlingar &amp; kalender</p><h2>Det här händer.</h2></div><div><span data-i18n="selectedCopticDate">Valt koptiskt datum</span><br><strong id="copticDate"></strong><p id="gregorianDate"></p></div></div>
       <div class="calendar-shell">
         <div class="calendar-toolbar"><button id="prevMonth" type="button" aria-label="Föregående månad">←</button><h3 id="calendarMonth"></h3><button id="nextMonth" type="button" aria-label="Nästa månad">→</button></div>
         <div class="calendar-grid weekdays" id="weekdays"></div><div class="calendar-grid" id="calendarDays" role="grid"></div>
@@ -185,9 +196,17 @@
     </section>
 
     <section class="section" id="synaxarium">
-      <p class="kicker">Koptiska kalendern &amp; synaxarium</p><h2>Helgonen för dagen.</h2>
-      <p id="synaxariumText">Den svenska synaxariumtexten för idag läses här när den har granskats och översatts. Källan kan vara St. Takla Haymanot-kyrkans synaxarium.</p>
-      <a class="text-button" href="https://st-takla.org/Saints-AR.html" target="_blank" rel="noreferrer">Öppna St. Takla-synaxariet <span>↗</span></a>
+      <p class="kicker" data-i18n="synaxarium">Synaxarium</p>
+      <h2 data-i18n="saintsForDay">Helgonen för dagen.</h2>
+      <p class="lead" data-i18n="synaxIntro">Läs om kyrkans helgon och minnesdagar. Välj ett datum för att se den dagens koptiska datum och tillgängliga berättelser.</p>
+      <div class="synax-date">
+        <label for="synaxDate" data-i18n="chooseDate">Välj datum</label>
+        <input type="date" id="synaxDate" min="1000-01-01" max="9999-12-31">
+        <div><span data-i18n="selectedCopticDate">Valt koptiskt datum</span><strong id="synaxCopticDate"></strong></div>
+      </div>
+      <div id="synaxEntries" class="synax-entries" aria-live="polite"></div>
+      <p class="source-note" data-i18n="synaxIncomplete">Synaxariet är ännu inte komplett. Listan kan sakna helgon och minnesdagar; alla datum har ännu inte granskade texter.</p>
+      <p class="source-note" data-i18n="synaxSource">Datumuppgifter: St. Taklas synaxarieregister. De svenska sammanfattningarna är skrivna för denna sida.</p>
     </section>
 
     <section class="section community-section" id="ungdom">
@@ -244,6 +263,7 @@
       </div>
     </section>
   </main>
-  <script src="app.js?v=20261225"></script>
+  <script src="coptic-calendar.js?v=20261226"></script>
+  <script src="app.js?v=20261226"></script>
 </body>
 </html>

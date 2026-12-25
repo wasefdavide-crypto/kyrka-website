@@ -7,9 +7,14 @@ Den återuppbyggda statiska webbplatsen öppnas via `index.html`. Servera
 katalogen med valfri statisk webbserver.
 
 Sidan innehåller kyrkans troslära, historia, helgon, gudstjänstinformation,
-Taliturgi/Tasbeha-förklaringar, kalender, Coptic datum, synaxariumlänk,
+liturgi/Tasbeha-förklaringar, kalender, koptiskt datum, synaxarium,
 gemenskap, Taraneem-bibliotek, Franco-konvertering, kontakt och sociala länkar.
 Språk och tema sparas lokalt i webbläsaren.
+
+Synaxariet innehåller för närvarande endast korta sammanfattningar för
+17 Kiahk och 22 Toba och är inte en fullständig lista över dagens minnen.
+Datumuppgifterna bygger på St. Taklas synaxarieregister. Övriga dagar
+visar att publicerat innehåll saknas.
 
 Detta är fortfarande en statisk grundversion, inte ett medlemssystem.
 Lösenord, roller, närvaro, uppladdningar och serverlagrade kommentarer kräver

@@ -12,6 +12,17 @@ Object.assign(translations.sv, {
   heroText: "Vi är en koptisk-ortodox gemenskap i Norrköping. Kom som du är och fira gudstjänst med oss.",
   planVisit: "Planera ditt besök →", exploreSynaxarium: "Utforska synaxariet", divineLiturgy: "Gudomlig liturgi",
   days: "Dagar", hours: "Timmar", minutes: "Minuter", seconds: "Sekunder",
+  copticCalendar: "Koptiska kalendern", copticToday: "Dagens koptiska datum",
+  readSynaxarium: "Läs dagens synaxarium →", synaxarium: "Synaxarium", saintsForDay: "Helgonen för dagen.",
+  synaxIntro: "Läs om kyrkans helgon och minnesdagar. Välj ett datum för att se den dagens koptiska datum och tillgängliga berättelser.",
+  chooseDate: "Välj datum", selectedCopticDate: "Valt koptiskt datum",
+  synaxIncomplete: "Synaxariet är ännu inte komplett. Listan kan sakna helgon och minnesdagar; alla datum har ännu inte granskade texter.",
+  synaxSource: "Datumuppgifter: St. Taklas synaxarieregister. De svenska sammanfattningarna är skrivna för denna sida.",
+  synaxUnavailable: "Det finns ännu inga publicerade berättelser för detta datum.",
+  copticUnavailable: "Det koptiska datumet kan inte visas i den här webbläsaren.",
+  lukeTitle: "Den helige Lukas Stylitens reliker", lukeText: "Kyrkan minns att den helige Lukas reliker fördes till Konstantinopel.",
+  elijahTitle: "Den helige Elia från berget Bishaw", elijahText: "Kyrkan minns den helige Elias bortgång.",
+  antonyTitle: "St. Antonius den stores bortgång", antonyText: "Antonius levde i Egypten och blev en förebild för det kristna klosterlivet genom sitt liv i bön och enkelhet.",
   backupNav: "Säkerhetskopia", backupTitle: "Spara en egen kopia.",
   backupDescription: "Hämta de sparade projektfilerna från GitHub och spara zip-filen på din egen enhet. Du behöver vara inloggad på ett GitHub-konto som har tillgång till det privata repot.",
   backupLimit: "Kopian innehåller den senaste sparade versionen på projektets arbetsgren, inte chattens historik eller filer som inte finns i repot. Framtida ändringar ingår först när de har sparats där.",
@@ -23,6 +34,17 @@ Object.assign(translations.en, {
   heroText: "We are a Coptic Orthodox community in Norrköping. Come as you are and worship with us.",
   planVisit: "Plan your visit →", exploreSynaxarium: "Explore the Synaxarium", divineLiturgy: "Divine Liturgy",
   days: "Days", hours: "Hours", minutes: "Minutes", seconds: "Seconds",
+  copticCalendar: "Coptic calendar", copticToday: "Today's Coptic date",
+  readSynaxarium: "Read today's Synaxarium →", synaxarium: "Synaxarium", saintsForDay: "Saints of the day.",
+  synaxIntro: "Read about the Church's saints and commemorations. Choose a date to see its Coptic date and available stories.",
+  chooseDate: "Choose a date", selectedCopticDate: "Selected Coptic date",
+  synaxIncomplete: "The Synaxarium is not yet complete. Saints and commemorations may be missing, and not every date has reviewed texts.",
+  synaxSource: "Dates: St. Takla's Synaxarium index. The short summaries were written for this site.",
+  synaxUnavailable: "There are no published stories for this date yet.",
+  copticUnavailable: "The Coptic date cannot be displayed in this browser.",
+  lukeTitle: "The relics of St. Luke the Stylite", lukeText: "The Church commemorates the transfer of St. Luke's relics to Constantinople.",
+  elijahTitle: "St. Elijah of Mount Bishaw", elijahText: "The Church commemorates the departure of St. Elijah.",
+  antonyTitle: "The departure of St. Anthony the Great", antonyText: "Anthony lived in Egypt and became an example of Christian monastic life through prayer and simplicity.",
   backupNav: "Backup", backupTitle: "Save your own copy.",
   backupDescription: "Download the saved project files from GitHub and keep the zip file on your device. You must be signed in to a GitHub account with access to the private repository.",
   backupLimit: "The copy contains the latest saved version on the project branch, not the chat history or files outside the repository. Future changes are included only after they are saved there.",
@@ -34,6 +56,17 @@ Object.assign(translations.ar, {
   heroText: "نحن جماعة قبطية أرثوذكسية في نورشوبينغ. تعال كما أنت وصلِّ معنا.",
   planVisit: "خطط لزيارتك ←", exploreSynaxarium: "اكتشف السنكسار", divineLiturgy: "القداس الإلهي",
   days: "أيام", hours: "ساعات", minutes: "دقائق", seconds: "ثوانٍ",
+  copticCalendar: "التقويم القبطي", copticToday: "التاريخ القبطي اليوم",
+  readSynaxarium: "اقرأ سنكسار اليوم ←", synaxarium: "السنكسار", saintsForDay: "قديسو اليوم.",
+  synaxIntro: "اقرأ عن قديسي الكنيسة وتذكاراتها. اختر تاريخاً لعرض التاريخ القبطي والقصص المتاحة.",
+  chooseDate: "اختر التاريخ", selectedCopticDate: "التاريخ القبطي المختار",
+  synaxIncomplete: "السنكسار غير مكتمل بعد. قد تنقصه أسماء قديسين وتذكارات، ولم تُراجع نصوص جميع الأيام.",
+  synaxSource: "مصدر التواريخ: فهرس سنكسار الأنبا تكلا. الملخصات القصيرة مكتوبة لهذا الموقع.",
+  synaxUnavailable: "لا توجد قصص منشورة لهذا التاريخ بعد.",
+  copticUnavailable: "لا يمكن عرض التاريخ القبطي في هذا المتصفح.",
+  lukeTitle: "رفات القديس لوقا العمودي", lukeText: "تذكر الكنيسة نقل رفات القديس لوقا إلى القسطنطينية.",
+  elijahTitle: "القديس إيليا بجبل بشواو", elijahText: "تذكر الكنيسة نياحة القديس إيليا.",
+  antonyTitle: "نياحة القديس أنطونيوس الكبير", antonyText: "عاش أنطونيوس في مصر وصار مثالاً للحياة الرهبانية المسيحية بصلاته وبساطته.",
   backupNav: "نسخة احتياطية", backupTitle: "احتفظ بنسختك الخاصة.",
   backupDescription: "نزّل ملفات المشروع المحفوظة من GitHub واحتفظ بملف zip على جهازك. يجب تسجيل الدخول بحساب GitHub لديه صلاحية الوصول إلى المستودع الخاص.",
   backupLimit: "تحتوي النسخة على آخر إصدار محفوظ في فرع المشروع، ولا تحتوي على سجل المحادثة أو الملفات الموجودة خارج المستودع. لن تظهر التغييرات المستقبلية إلا بعد حفظها هناك.",
@@ -112,9 +145,63 @@ $$(".tab").forEach(button => button.addEventListener("click", () => {
   $("#" + button.dataset.tab).classList.add("active");
 }));
 
-let shownMonth = new Date();
-shownMonth = new Date(shownMonth.getFullYear(), shownMonth.getMonth(), 1);
-let selectedDate = new Date();
+function todayInChurch() {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Europe/Stockholm", year: "numeric", month: "numeric", day: "numeric"
+  }).formatToParts(new Date());
+  const fields = Object.fromEntries(parts.filter(part => part.type !== "literal").map(part => [part.type, Number(part.value)]));
+  return new Date(fields.year, fields.month - 1, fields.day, 12);
+}
+let selectedDate = todayInChurch();
+let shownMonth = new Date(selectedDate.getFullYear(), selectedDate.getMonth(), 1);
+function copticDateLabel(date, locale, language) {
+  try {
+    CopticCalendar.dateParts(date);
+    return new Intl.DateTimeFormat(locale + "-u-ca-coptic", { day: "numeric", month: "long", year: "numeric" }).format(date);
+  } catch (error) {
+    return translations[language].copticUnavailable;
+  }
+}
+function dateInputValue(date) {
+  return `${String(date.getFullYear()).padStart(4, "0")}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+}
+function renderCopticCalendar() {
+  const language = document.documentElement.lang;
+  const locale = { sv: "sv-SE", en: "en-GB", ar: "ar-EG" }[language];
+  const today = todayInChurch();
+  $("#todayCopticDate").textContent = copticDateLabel(today, locale, language);
+  $("#todayGregorianDate").textContent = new Intl.DateTimeFormat(locale, { dateStyle: "long" }).format(today);
+  const label = copticDateLabel(selectedDate, locale, language);
+  $("#copticDate").textContent = label;
+  $("#synaxCopticDate").textContent = label;
+  $("#synaxDate").value = dateInputValue(selectedDate);
+  const container = $("#synaxEntries");
+  container.replaceChildren();
+  let entries = [];
+  try {
+    entries = CopticCalendar.entriesFor(selectedDate);
+  } catch (error) {
+    const message = document.createElement("p");
+    message.textContent = translations[language].copticUnavailable;
+    container.append(message);
+    return;
+  }
+  if (!entries.length) {
+    const message = document.createElement("p");
+    message.textContent = translations[language].synaxUnavailable;
+    container.append(message);
+    return;
+  }
+  for (const [title, text] of entries) {
+    const article = document.createElement("article");
+    const heading = document.createElement("h3");
+    const description = document.createElement("p");
+    heading.textContent = translations[language][title];
+    description.textContent = translations[language][text];
+    article.append(heading, description);
+    container.append(article);
+  }
+}
 const schedule = {0:{name:"Gudomlig liturgi",time:"08:15–11:00"},1:{name:"Lovsång på koptiska",time:"17:30–19:00"},3:{name:"Gudomlig liturgi",time:"17:30–19:00"},5:{name:"Gudomlig liturgi",time:"05:00–07:00"}};
 function renderCalendar() {
   const lang = document.documentElement.lang;
@@ -128,13 +215,29 @@ function renderCalendar() {
   const offset=(new Date(year,month,1).getDay()+6)%7;
   for(let i=0;i<offset;i++)grid.append(document.createElement("span"));
   const count=new Date(year,month+1,0).getDate();
-  for(let day=1;day<=count;day++){const date=new Date(year,month,day);const button=document.createElement("button");button.type="button";button.textContent=day;if(schedule[date.getDay()])button.classList.add("has-event");if(date.toDateString()===selectedDate.toDateString())button.classList.add("selected");button.addEventListener("click",()=>{selectedDate=date;renderCalendar();});grid.append(button)}
+  for(let day=1;day<=count;day++){const date=new Date(year,month,day,12);const button=document.createElement("button");button.type="button";button.textContent=day;button.setAttribute("aria-label",new Intl.DateTimeFormat(locale,{dateStyle:"full"}).format(date));button.setAttribute("aria-pressed",String(date.toDateString()===selectedDate.toDateString()));if(schedule[date.getDay()])button.classList.add("has-event");if(date.toDateString()===selectedDate.toDateString())button.classList.add("selected");button.addEventListener("click",()=>{selectedDate=date;renderCalendar();});grid.append(button)}
   $("#gregorianDate").textContent=new Intl.DateTimeFormat(locale,{dateStyle:"long"}).format(selectedDate);
-  try{$("#copticDate").textContent=new Intl.DateTimeFormat(locale+"-u-ca-coptic",{day:"numeric",month:"long",year:"numeric"}).format(selectedDate)}catch(e){$("#copticDate").textContent=""}
+  renderCopticCalendar();
 }
 $("#prevMonth").addEventListener("click",()=>{shownMonth=new Date(shownMonth.getFullYear(),shownMonth.getMonth()-1,1);renderCalendar()});
 $("#nextMonth").addEventListener("click",()=>{shownMonth=new Date(shownMonth.getFullYear(),shownMonth.getMonth()+1,1);renderCalendar()});
+$("#readTodaySynaxarium").addEventListener("click", () => {
+  selectedDate = todayInChurch();
+  shownMonth = new Date(selectedDate.getFullYear(), selectedDate.getMonth(), 1);
+  renderCalendar();
+});
+$("#synaxDate").addEventListener("change", event => {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(event.target.value);
+  if (!match) {
+    event.target.value = dateInputValue(selectedDate);
+    return;
+  }
+  selectedDate = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]), 12);
+  shownMonth = new Date(selectedDate.getFullYear(), selectedDate.getMonth(), 1);
+  renderCalendar();
+});
 renderCalendar();
+setInterval(renderCopticCalendar, 60000);
 
 const churchTimeZone = "Europe/Stockholm";
 const churchTimeParts = new Intl.DateTimeFormat("en-GB", {
