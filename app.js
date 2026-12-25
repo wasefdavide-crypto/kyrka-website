@@ -6,6 +6,24 @@ const translations = {
   en: { home:"Home",church:"Church",newcomers:"New to church",liturgy:"Divine Liturgy",tasbeha:"Tasbeha & praise",calendar:"Gatherings & calendar",community:"Community",contact:"Contact",social:"Social media",faith:"Our faith",history:"Church history",anthony:"St. Anthony",kyrillos:"Pope Kyrillos VI",welcome:"Welcome to church",heroTitle:"Let your heart<br>find a home.",heroText:"We gather in prayer, faith and fellowship in the Coptic Orthodox tradition.",viewCalendar:"View calendar",newHere:"New to church",nextService:"Next service",allWelcome:"Everyone is welcome",quote:"“We gather to pray, learn and grow together in Christ.”",faithTitle:"Faith in Christ,<br>the living God.",trinity:"The Trinity" },
   ar: { home:"الرئيسية",church:"الكنيسة",newcomers:"جديد في الكنيسة",liturgy:"القداس الإلهي",tasbeha:"التسبحة والتمجيد",calendar:"الاجتماعات والتقويم",community:"المجتمع",contact:"اتصل بنا",social:"وسائل التواصل",faith:"إيماننا",history:"تاريخ الكنيسة",anthony:"القديس أنطونيوس",kyrillos:"البابا كيرلس السادس",welcome:"أهلاً بك في الكنيسة",heroTitle:"دع قلبك<br>يجد مكاناً له.",heroText:"نجتمع للصلاة والإيمان والشركة ضمن التقليد القبطي الأرثوذكسي.",viewCalendar:"عرض التقويم",newHere:"جديد في الكنيسة",nextService:"الصلاة القادمة",allWelcome:"الجميع مرحب به",quote:"نلتقي للصلاة والتعلم والنمو معاً في المسيح.",faithTitle:"الإيمان بالمسيح<br>الإله الحي.",trinity:"الثالوث" }
 };
+Object.assign(translations.sv, {
+  backupNav: "Säkerhetskopia", backupTitle: "Spara en egen kopia.",
+  backupDescription: "Hämta de sparade projektfilerna från GitHub och spara zip-filen på din egen enhet. Du behöver vara inloggad på ett GitHub-konto som har tillgång till det privata repot.",
+  backupLimit: "Kopian innehåller den senaste sparade versionen på projektets arbetsgren, inte chattens historik eller filer som inte finns i repot. Framtida ändringar ingår först när de har sparats där.",
+  backupDownload: "Ladda ner zip", backupView: "Visa filerna på GitHub ↗"
+});
+Object.assign(translations.en, {
+  backupNav: "Backup", backupTitle: "Save your own copy.",
+  backupDescription: "Download the saved project files from GitHub and keep the zip file on your device. You must be signed in to a GitHub account with access to the private repository.",
+  backupLimit: "The copy contains the latest saved version on the project branch, not the chat history or files outside the repository. Future changes are included only after they are saved there.",
+  backupDownload: "Download zip", backupView: "View files on GitHub ↗"
+});
+Object.assign(translations.ar, {
+  backupNav: "نسخة احتياطية", backupTitle: "احتفظ بنسختك الخاصة.",
+  backupDescription: "نزّل ملفات المشروع المحفوظة من GitHub واحتفظ بملف zip على جهازك. يجب تسجيل الدخول بحساب GitHub لديه صلاحية الوصول إلى المستودع الخاص.",
+  backupLimit: "تحتوي النسخة على آخر إصدار محفوظ في فرع المشروع، ولا تحتوي على سجل المحادثة أو الملفات الموجودة خارج المستودع. لن تظهر التغييرات المستقبلية إلا بعد حفظها هناك.",
+  backupDownload: "تنزيل ملف zip", backupView: "عرض الملفات على GitHub ↗"
+});
 const savedLanguage = localStorage.getItem("church-language") || "sv";
 function setLanguage(language) {
   document.documentElement.lang = language;
