@@ -3,18 +3,29 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#172d29">
+  <meta name="theme-color" content="#0b2138">
   <meta name="description" content="St. Antonius och St. Kirellos koptisk-ortodoxa kyrka i Norrköping.">
   <title>St. Antonius &amp; St. Kirellos</title>
-  <link rel="icon" href="assets/church-mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="assets/church-logo.png" type="image/png">
+  <link rel="stylesheet" href="styles.css?v=20261225">
 </head>
 <body>
   <aside class="sidebar" id="sidebar">
     <a class="brand" href="#hem" aria-label="Hem">
-      <img src="assets/church-mark.svg" alt="">
-      <span><strong>ST. ANTONIUS &amp;<br>ST. KIRELLOS</strong><small>KOPTISK-ORTODOXA KYRKAN</small></span>
+      <img src="assets/church-logo.png" alt="">
+      <span><strong>St. Antonius &amp; St. Kirellos</strong><small>KOPTISK-ORTODOXA KYRKAN · NORRKÖPING</small></span>
     </a>
+    <div class="sidebar-tools">
+      <button class="theme-button" id="themeButton" type="button" aria-label="Byt tema"><span id="themeIcon">☾</span></button>
+      <button class="language-button" id="languageButton" type="button" aria-haspopup="listbox" aria-expanded="false">
+        <span id="languageLabel">SV</span><span aria-hidden="true">⌄</span>
+      </button>
+      <div class="language-menu" id="languageMenu" role="listbox">
+        <button type="button" data-language="sv" role="option">Svenska <small>SV</small></button>
+        <button type="button" data-language="en" role="option">English <small>EN</small></button>
+        <button type="button" data-language="ar" role="option">العربية <small>AR</small></button>
+      </div>
+    </div>
     <nav class="main-nav" aria-label="Huvudmeny">
       <a class="nav-link active" href="#hem" data-i18n="home">Hem</a>
       <button class="nav-group-title" type="button" aria-expanded="false" data-i18n="church">Kyrkan <span>+</span></button>
@@ -43,22 +54,17 @@
       <a class="nav-link" href="#sociala">Sociala medier</a>
       <a class="nav-link" href="#sakerhetskopia" data-i18n="backupNav">Säkerhetskopia</a>
     </nav>
-    <div class="sidebar-tools">
-      <button class="language-button" id="languageButton" type="button" aria-haspopup="listbox" aria-expanded="false">
-        <span id="languageLabel">SV</span><span aria-hidden="true">⌄</span>
-      </button>
-      <div class="language-menu" id="languageMenu" role="listbox">
-        <button type="button" data-language="sv" role="option">Svenska <small>SV</small></button>
-        <button type="button" data-language="en" role="option">English <small>EN</small></button>
-        <button type="button" data-language="ar" role="option">العربية <small>AR</small></button>
-      </div>
-      <button class="theme-button" id="themeButton" type="button" aria-label="Byt tema"><span id="themeIcon">☾</span></button>
-    </div>
+    <a class="sidebar-visit" href="#kontakt" data-i18n="planVisit">Besök oss ↗</a>
   </aside>
 
   <header class="mobile-header">
-    <a class="brand" href="#hem"><img src="assets/church-mark.svg" alt=""><span><strong>ST. ANTONIUS &amp; ST. KIRELLOS</strong></span></a>
-    <button id="menuButton" type="button" aria-expanded="false" aria-controls="sidebar">Meny</button>
+    <a class="brand" href="#hem"><img src="assets/church-logo.png" alt=""><span><strong>St. Antonius &amp; St. Kirellos</strong><small>KOPTISK-ORTODOXA KYRKAN · NORRKÖPING</small></span></a>
+    <div class="mobile-tools">
+      <button id="mobileTheme" type="button" aria-label="Byt tema">☾</button>
+      <label class="sr-only" for="mobileLanguage">Språk</label>
+      <select id="mobileLanguage"><option value="sv">SV</option><option value="en">EN</option><option value="ar">العربية</option></select>
+      <button id="menuButton" type="button" aria-expanded="false" aria-controls="sidebar" aria-label="Meny">☰</button>
+    </div>
   </header>
 
   <main class="main-content">
@@ -66,17 +72,24 @@
       <div class="hero-backdrop"></div>
       <div class="hero-overlay"></div>
       <div class="hero-copy">
-        <p class="eyebrow" data-i18n="welcome">Välkommen till kyrkan</p>
-        <h1 data-i18n="heroTitle">Låt ditt hjärta<br>finna ett hem.</h1>
-        <p data-i18n="heroText">Vi möts i bön, tro och gemenskap i den koptisk-ortodoxa traditionen.</p>
+        <p class="hero-welcome"><img src="assets/church-logo.png" alt=""><span class="eyebrow" data-i18n="welcome">Välkommen till vår församling</span></p>
+        <h1 data-i18n="heroTitle">Välkommen till<br><em>St. Antonius &amp;<br>St. Kirellos</em><br>koptisk-ortodoxa kyrkan</h1>
+        <p data-i18n="heroText">Vi är en koptisk-ortodox gemenskap i Norrköping. Kom som du är och fira gudstjänst med oss.</p>
         <div class="hero-actions">
-          <a class="button button-gold" href="#kalender" data-i18n="viewCalendar">Se kalendern</a>
-          <a class="text-button" href="#tro" data-i18n="newHere">Ny i kyrkan <span>→</span></a>
+          <a class="button button-gold" href="#kontakt" data-i18n="planVisit">Planera ditt besök →</a>
+          <a class="text-button" href="#kalender" data-i18n="viewCalendar">Se kalendern</a>
+          <a class="text-button" href="#synaxarium" data-i18n="exploreSynaxarium">Utforska synaxariet</a>
         </div>
       </div>
       <div class="next-service">
-        <p data-i18n="nextService">Nästa gudstjänst</p><strong id="nextServiceName">Gudomlig liturgi</strong><div id="countdown" aria-live="polite">00 : 00 : 00 : 00</div>
-        <small>Söndag 08:15 · <span data-i18n="allWelcome">Alla är välkomna</span></small>
+        <p data-i18n="nextService">Nästa gudstjänst</p><strong id="nextServiceName" data-i18n="divineLiturgy">Gudomlig liturgi</strong>
+        <small><span id="nextServiceDate"></span> · Kalkstensgatan 5, 603 56 Norrköping</small>
+        <div class="countdown" id="countdown">
+          <div><b id="countDays">00</b><span data-i18n="days">Dagar</span></div>
+          <div><b id="countHours">00</b><span data-i18n="hours">Timmar</span></div>
+          <div><b id="countMinutes">00</b><span data-i18n="minutes">Minuter</span></div>
+          <div><b id="countSeconds">00</b><span data-i18n="seconds">Sekunder</span></div>
+        </div>
       </div>
     </section>
 
@@ -118,10 +131,10 @@
     </section>
 
     <section class="section saints" id="antonius">
-      <article><div class="saint-art">S:t</div><div><p class="kicker">Munkarnas fader</p><h2>St. Antonius<br>den store</h2><p>Antonius föddes i Egypten omkring år 251. Efter sina föräldrars död hörde han enligt Athanasius av Alexandria Jesu ord om att sälja sina ägodelar och ge till de fattiga. Han valde ett liv i bön, avskildhet och enkelhet.</p><p>Han drog sig först tillbaka nära hembygden och senare djupare in i öknen. När människor sökte hans vägledning inspirerade hans liv många att leva i bön, arbete och askes. Han avled enligt traditionen omkring år 356.</p></div></article>
+      <article><img class="saint-art" src="assets/st-antonius.png" alt="St. Antonius den store" loading="lazy"><div><p class="kicker">Munkarnas fader</p><h2>St. Antonius<br>den store</h2><p>Antonius föddes i Egypten omkring år 251. Efter sina föräldrars död hörde han enligt Athanasius av Alexandria Jesu ord om att sälja sina ägodelar och ge till de fattiga. Han valde ett liv i bön, avskildhet och enkelhet.</p><p>Han drog sig först tillbaka nära hembygden och senare djupare in i öknen. När människor sökte hans vägledning inspirerade hans liv många att leva i bön, arbete och askes. Han avled enligt traditionen omkring år 356.</p></div></article>
     </section>
     <section class="section saints" id="kirellos">
-      <article><div class="saint-art">P.K.</div><div><p class="kicker">116:e påven av Alexandria</p><h2>Påve Kirellos VI</h2><p>Azer Youssef Atta föddes i Egypten 1902. Han blev munk i Paromeosklostret 1928 och prästvigdes 1931. Som påve Kirellos VI ledde han kyrkan från 1959 till sin död 1971.</p><p>Han är ihågkommen för sitt intense böneliv, ödmjukhet och omsorg om människor. Kyrkan helgonförklarade honom 2013. Hans minnesdag firas den 9 mars enligt den gregorianska kalendern.</p></div></article>
+      <article><img class="saint-art" src="assets/st-kirellos.png" alt="Påve Kirellos VI" loading="lazy"><div><p class="kicker">116:e påven av Alexandria</p><h2>Påve Kirellos VI</h2><p>Azer Youssef Atta föddes i Egypten 1902. Han blev munk i Paromeosklostret 1928 och prästvigdes 1931. Som påve Kirellos VI ledde han kyrkan från 1959 till sin död 1971.</p><p>Han är ihågkommen för sitt intense böneliv, ödmjukhet och omsorg om människor. Kyrkan helgonförklarade honom 2013. Hans minnesdag firas den 9 mars enligt den gregorianska kalendern.</p></div></article>
     </section>
 
     <section class="section" id="liturgi">
@@ -231,6 +244,6 @@
       </div>
     </section>
   </main>
-  <script src="app.js"></script>
+  <script src="app.js?v=20261225"></script>
 </body>
 </html>

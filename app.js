@@ -7,24 +7,40 @@ const translations = {
   ar: { home:"الرئيسية",church:"الكنيسة",newcomers:"جديد في الكنيسة",liturgy:"القداس الإلهي",tasbeha:"التسبحة والتمجيد",calendar:"الاجتماعات والتقويم",community:"المجتمع",contact:"اتصل بنا",social:"وسائل التواصل",faith:"إيماننا",history:"تاريخ الكنيسة",anthony:"القديس أنطونيوس",kyrillos:"البابا كيرلس السادس",welcome:"أهلاً بك في الكنيسة",heroTitle:"دع قلبك<br>يجد مكاناً له.",heroText:"نجتمع للصلاة والإيمان والشركة ضمن التقليد القبطي الأرثوذكسي.",viewCalendar:"عرض التقويم",newHere:"جديد في الكنيسة",nextService:"الصلاة القادمة",allWelcome:"الجميع مرحب به",quote:"نلتقي للصلاة والتعلم والنمو معاً في المسيح.",faithTitle:"الإيمان بالمسيح<br>الإله الحي.",trinity:"الثالوث" }
 };
 Object.assign(translations.sv, {
+  welcome: "Välkommen till vår församling",
+  heroTitle: "Välkommen till<br><em>St. Antonius &amp;<br>St. Kirellos</em><br>koptisk-ortodoxa kyrkan",
+  heroText: "Vi är en koptisk-ortodox gemenskap i Norrköping. Kom som du är och fira gudstjänst med oss.",
+  planVisit: "Planera ditt besök →", exploreSynaxarium: "Utforska synaxariet", divineLiturgy: "Gudomlig liturgi",
+  days: "Dagar", hours: "Timmar", minutes: "Minuter", seconds: "Sekunder",
   backupNav: "Säkerhetskopia", backupTitle: "Spara en egen kopia.",
   backupDescription: "Hämta de sparade projektfilerna från GitHub och spara zip-filen på din egen enhet. Du behöver vara inloggad på ett GitHub-konto som har tillgång till det privata repot.",
   backupLimit: "Kopian innehåller den senaste sparade versionen på projektets arbetsgren, inte chattens historik eller filer som inte finns i repot. Framtida ändringar ingår först när de har sparats där.",
   backupDownload: "Ladda ner zip", backupView: "Visa filerna på GitHub ↗"
 });
 Object.assign(translations.en, {
+  welcome: "Welcome to our parish",
+  heroTitle: "Welcome to<br><em>St. Anthony &amp;<br>St. Kyrillos</em><br>Coptic Orthodox Church",
+  heroText: "We are a Coptic Orthodox community in Norrköping. Come as you are and worship with us.",
+  planVisit: "Plan your visit →", exploreSynaxarium: "Explore the Synaxarium", divineLiturgy: "Divine Liturgy",
+  days: "Days", hours: "Hours", minutes: "Minutes", seconds: "Seconds",
   backupNav: "Backup", backupTitle: "Save your own copy.",
   backupDescription: "Download the saved project files from GitHub and keep the zip file on your device. You must be signed in to a GitHub account with access to the private repository.",
   backupLimit: "The copy contains the latest saved version on the project branch, not the chat history or files outside the repository. Future changes are included only after they are saved there.",
   backupDownload: "Download zip", backupView: "View files on GitHub ↗"
 });
 Object.assign(translations.ar, {
+  welcome: "أهلاً بكم في كنيستنا",
+  heroTitle: "أهلاً بكم في<br><em>كنيسة الأنبا أنطونيوس<br>والبابا كيرلس</em><br>القبطية الأرثوذكسية",
+  heroText: "نحن جماعة قبطية أرثوذكسية في نورشوبينغ. تعال كما أنت وصلِّ معنا.",
+  planVisit: "خطط لزيارتك ←", exploreSynaxarium: "اكتشف السنكسار", divineLiturgy: "القداس الإلهي",
+  days: "أيام", hours: "ساعات", minutes: "دقائق", seconds: "ثوانٍ",
   backupNav: "نسخة احتياطية", backupTitle: "احتفظ بنسختك الخاصة.",
   backupDescription: "نزّل ملفات المشروع المحفوظة من GitHub واحتفظ بملف zip على جهازك. يجب تسجيل الدخول بحساب GitHub لديه صلاحية الوصول إلى المستودع الخاص.",
   backupLimit: "تحتوي النسخة على آخر إصدار محفوظ في فرع المشروع، ولا تحتوي على سجل المحادثة أو الملفات الموجودة خارج المستودع. لن تظهر التغييرات المستقبلية إلا بعد حفظها هناك.",
   backupDownload: "تنزيل ملف zip", backupView: "عرض الملفات على GitHub ↗"
 });
-const savedLanguage = localStorage.getItem("church-language") || "sv";
+const storedLanguage = localStorage.getItem("church-language");
+const savedLanguage = translations[storedLanguage] ? storedLanguage : "sv";
 function setLanguage(language) {
   document.documentElement.lang = language;
   document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
@@ -33,8 +49,10 @@ function setLanguage(language) {
     if (translations[language]?.[key]) element.innerHTML = translations[language][key];
   });
   $("#languageLabel").textContent = language.toUpperCase();
+  $("#mobileLanguage").value = language;
   localStorage.setItem("church-language", language);
   renderCalendar();
+  updateCountdown();
 }
 $("#languageLabel").textContent = savedLanguage.toUpperCase();
 
@@ -44,23 +62,29 @@ languageButton.addEventListener("click", () => {
   const open = languageMenu.classList.toggle("open");
   languageButton.setAttribute("aria-expanded", String(open));
 });
-$$("[data-language]").forEach(button => button.addEventListener("click", () => {
+$$("[data-language]", languageMenu).forEach(button => button.addEventListener("click", () => {
   setLanguage(button.dataset.language);
   languageMenu.classList.remove("open");
   languageButton.setAttribute("aria-expanded", "false");
 }));
 document.addEventListener("click", event => {
-  if (!event.target.closest(".sidebar-tools")) languageMenu.classList.remove("open");
+  if (!event.target.closest(".sidebar-tools")) {
+    languageMenu.classList.remove("open");
+    languageButton.setAttribute("aria-expanded", "false");
+  }
 });
+$("#mobileLanguage").addEventListener("change", event => setLanguage(event.target.value));
 
 const savedTheme = localStorage.getItem("church-theme") || "light";
 function setTheme(theme) {
   document.body.classList.toggle("dark", theme === "dark");
   $("#themeIcon").textContent = theme === "dark" ? "☀" : "☾";
+  $("#mobileTheme").textContent = theme === "dark" ? "☀" : "☾";
   localStorage.setItem("church-theme", theme);
 }
 setTheme(savedTheme);
 $("#themeButton").addEventListener("click", () => setTheme(document.body.classList.contains("dark") ? "light" : "dark"));
+$("#mobileTheme").addEventListener("click", () => setTheme(document.body.classList.contains("dark") ? "light" : "dark"));
 
 const navGroups = $$(".nav-group-title");
 navGroups.forEach(button => button.addEventListener("click", () => {
@@ -74,8 +98,9 @@ $("#menuButton").addEventListener("click", () => {
   const open = $("#sidebar").classList.toggle("open");
   $("#menuButton").setAttribute("aria-expanded", String(open));
 });
-$$(".main-nav a").forEach(link => link.addEventListener("click", () => {
+$$(".main-nav a, .sidebar-visit").forEach(link => link.addEventListener("click", () => {
   $("#sidebar").classList.remove("open");
+  $("#menuButton").setAttribute("aria-expanded", "false");
   $$(".main-nav a").forEach(item => item.classList.remove("active"));
   link.classList.add("active");
 }));
@@ -110,21 +135,48 @@ function renderCalendar() {
 $("#prevMonth").addEventListener("click",()=>{shownMonth=new Date(shownMonth.getFullYear(),shownMonth.getMonth()-1,1);renderCalendar()});
 $("#nextMonth").addEventListener("click",()=>{shownMonth=new Date(shownMonth.getFullYear(),shownMonth.getMonth()+1,1);renderCalendar()});
 renderCalendar();
-setLanguage(savedLanguage);
 
-function nextLiturgy() {
-  const now=new Date();
-  const candidates=[0,3,5].map(day=>{
-    const date=new Date(now);const delta=(day-date.getDay()+7)%7;date.setDate(now.getDate()+delta);date.setHours(day===5?5:day===0?8:17,day===0?15:30,0,0);if(date<=now){date.setDate(date.getDate()+7*(day===0?1:1))}
-    return date;
+const churchTimeZone = "Europe/Stockholm";
+const churchTimeParts = new Intl.DateTimeFormat("en-GB", {
+  timeZone: churchTimeZone, year: "numeric", month: "2-digit", day: "2-digit",
+  hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23"
+});
+function churchWallTime(year, month, day, hour, minute) {
+  const desired = Date.UTC(year, month, day, hour, minute);
+  let timestamp = desired;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const fields = Object.fromEntries(churchTimeParts.formatToParts(timestamp)
+      .filter(part => part.type !== "literal").map(part => [part.type, Number(part.value)]));
+    const actual = Date.UTC(fields.year, fields.month - 1, fields.day, fields.hour, fields.minute, fields.second);
+    const difference = desired - actual;
+    timestamp += difference;
+    if (difference === 0) break;
+  }
+  return new Date(timestamp);
+}
+function nextLiturgy(now = new Date()) {
+  const fields = Object.fromEntries(churchTimeParts.formatToParts(now)
+    .filter(part => part.type !== "literal").map(part => [part.type, Number(part.value)]));
+  const today = new Date(Date.UTC(fields.year, fields.month - 1, fields.day));
+  const candidates = [[0, 8, 15], [3, 17, 30], [5, 5, 0]].map(([day, hour, minute]) => {
+    const civilDate = new Date(today);
+    civilDate.setUTCDate(today.getUTCDate() + (day - today.getUTCDay() + 7) % 7);
+    let target = churchWallTime(civilDate.getUTCFullYear(), civilDate.getUTCMonth(), civilDate.getUTCDate(), hour, minute);
+    if (target <= now) {
+      civilDate.setUTCDate(civilDate.getUTCDate() + 7);
+      target = churchWallTime(civilDate.getUTCFullYear(), civilDate.getUTCMonth(), civilDate.getUTCDate(), hour, minute);
+    }
+    return target;
   });
   return candidates.sort((a,b)=>a-b)[0];
 }
 function updateCountdown(){
   const target=nextLiturgy();const diff=Math.max(0,target-new Date());const days=Math.floor(diff/86400000),hours=Math.floor(diff%86400000/3600000),minutes=Math.floor(diff%3600000/60000),seconds=Math.floor(diff%60000/1000);
-  $("#countdown").textContent=[days,hours,minutes,seconds].map(n=>String(n).padStart(2,"0")).join(" : ");
+  [days,hours,minutes,seconds].forEach((value,index)=>{ $(`#${["countDays","countHours","countMinutes","countSeconds"][index]}`).textContent=String(value).padStart(2,"0"); });
+  const locale = {sv:"sv-SE",en:"en-GB",ar:"ar-EG"}[document.documentElement.lang] || "sv-SE";
+  $("#nextServiceDate").textContent = new Intl.DateTimeFormat(locale,{timeZone:churchTimeZone,weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"}).format(target);
 }
-updateCountdown();setInterval(updateCountdown,1000);
+setLanguage(savedLanguage);setInterval(updateCountdown,1000);
 
 const taraneemSearch=$("#taraneemSearch");
 function filterTaraneem(){
