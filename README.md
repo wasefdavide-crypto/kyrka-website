@@ -3,15 +3,14 @@ kyrkans
 
 ## Webbplatsen
 
-Öppna `index.html` i en webbläsare eller servera katalogen med en statisk
-webbserver. Sidan har språkval och visar koptiskt datum och återkommande
-veckotider. Kalendern visar ännu inte ändringar, högtider eller andra
-händelser.
+Den återuppbyggda statiska webbplatsen öppnas via `index.html`. Servera
+katalogen med valfri statisk webbserver.
 
-Detta är en första publik version, inte ett färdigt medlemssystem.
-Inloggning, roller, klassmaterial, närvaro och redigering av kalendern är
-inte implementerade. Dessa funktioner kräver en säker serverlösning och
-behörighetskontroller innan personuppgifter får lagras. Svenskt synaxarium
-saknas och behöver tas fram och granskas med hänsyn till källornas rättigheter.
-Prästers och diakonens kontaktuppgifter, sociala länkar och de saknade tiderna
-behöver också tillföras.
+Sidan innehåller kyrkans troslära, historia, helgon, gudstjänstinformation,
+Taliturgi/Tasbeha-förklaringar, kalender, Coptic datum, synaxariumlänk,
+gemenskap, Taraneem-bibliotek, Franco-konvertering, kontakt och sociala länkar.
+Språk och tema sparas lokalt i webbläsaren.
+
+Detta är fortfarande en statisk grundversion, inte ett medlemssystem.
+Lösenord, roller, närvaro, uppladdningar och serverlagrade kommentarer kräver
+Supabase eller en annan säker backend.

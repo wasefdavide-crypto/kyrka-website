@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 800" fill="none">
+  <defs>
+    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#4c2b19"/>
+      <stop offset=".48" stop-color="#24150f"/>
+      <stop offset="1" stop-color="#70411f"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#815028"/>
+      <stop offset=".48" stop-color="#422719"/>
+      <stop offset="1" stop-color="#1b110d"/>
+    </linearGradient>
+    <linearGradient id="icon" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#b77e39"/>
+      <stop offset="1" stop-color="#503018"/>
+    </linearGradient>
+    <pattern id="carving" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M18 2 22 13 34 18 22 23 18 34 14 23 2 18 14 13Z" stroke="#d4aa62" stroke-opacity=".26" stroke-width="1.2"/>
+      <circle cx="18" cy="18" r="3" fill="#d4aa62" fill-opacity=".26"/>
+    </pattern>
+    <g id="saint">
+      <path d="M0 54a44 44 0 0 1 88 0v90H0z" fill="url(#icon)" stroke="#d5aa62" stroke-width="3"/>
+      <circle cx="44" cy="46" r="23" fill="#d7b76d" fill-opacity=".86"/>
+      <path d="M37 43a7 7 0 1 1 14 0v15H37z" fill="#352118"/>
+      <path d="M22 131c2-35 8-55 22-55s20 20 22 55z" fill="#201914"/>
+      <path d="M44 76v55m-14-35h28" stroke="#d8b872" stroke-width="3"/>
+      <path d="M44 10v24m-10-12h20" stroke="#efd694" stroke-width="3"/>
+    </g>
+  </defs>
+  <path fill="url(#wood)" d="M0 0h1600v800H0z"/>
+  <path fill="url(#carving)" opacity=".72" d="M0 0h1600v800H0z"/>
+  <path stroke="#d9ae68" stroke-opacity=".46" stroke-width="9" d="M0 190h1600M0 535h1600M0 704h1600"/>
+  <path fill="#160f0c" d="M0 205h1600v36H0zM0 548h1600v26H0zM0 719h1600v81H0z"/>
+  <path stroke="#d1a459" stroke-opacity=".7" stroke-width="4" d="M0 204h1600M0 241h1600M0 548h1600M0 574h1600M0 704h1600M0 718h1600"/>
+  <g opacity=".82">
+    <path fill="url(#panel)" stroke="#d2a357" stroke-width="5" d="M488 48h235v151H488z"/>
+    <path fill="url(#icon)" stroke="#d6b66f" stroke-width="4" d="M536 200V91a70 70 0 0 1 140 0v109z"/>
+    <circle cx="606" cy="94" r="39" fill="#d6b66f"/>
+    <path fill="#2b1d15" d="M590 91a16 16 0 1 1 32 0v16h-32zM563 184c4-48 17-70 43-70s39 22 43 70z"/>
+    <path stroke="#e1c174" stroke-width="4" d="M606 116v67m-20-45h40m-20-91V72m-13-12h26"/>
+  </g>
+  <path fill="#1b120e" stroke="#d4a75d" stroke-width="7" d="M673 272h287v433H673z"/>
+  <path fill="url(#panel)" stroke="#8c6132" stroke-width="9" d="M700 300h233v391H700z"/>
+  <path stroke="#d1a85f" stroke-width="6" d="M816 301v390M708 493h217"/>
+  <path fill="#100c0a" d="M751 705V431a65 65 0 0 1 130 0v274z"/>
+  <path stroke="#d8b267" stroke-opacity=".72" stroke-width="4" d="M744 705V429a72 72 0 0 1 144 0v276M757 705V434a59 59 0 0 1 118 0v271"/>
+  <g transform="translate(239 306) scale(.83)"><use href="#saint"/></g>
+  <g transform="translate(1004 300) scale(1.05)"><use href="#saint"/></g>
+  <g transform="translate(1206 300) scale(1.05)"><use href="#saint"/></g>
+  <g transform="translate(1408 300) scale(1.05)"><use href="#saint"/></g>
+  <g fill="#d6ad66" opacity=".8">
+    <path d="M85 294h4v134h-4zM72 321h30v4H72zM1541 262h4v150h-4zM1528 291h30v4h-30z"/>
+    <circle cx="87" cy="478" r="9"/><circle cx="1543" cy="463" r="9"/>
+  </g>
+  <path fill="#100c0a" fill-opacity=".42" d="M0 0h1600v800H0z"/>
+</svg>

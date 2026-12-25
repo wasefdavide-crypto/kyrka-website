@@ -4,40 +4,222 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#172d29">
-  <meta name="description" content="St. Antonius och St. Kirellos koptisk-ortodoxa kyrka.">
-  <title>St. Antonius & St. Kirellos</title>
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="site.css">
+  <meta name="description" content="St. Antonius och St. Kirellos koptisk-ortodoxa kyrka i Norrköping.">
+  <title>St. Antonius &amp; St. Kirellos</title>
+  <link rel="icon" href="assets/church-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="header">
-    <a class="brand" href="#hem"><span class="cross">✣</span><span>ST. ANTONIUS <i>&</i> ST. KIRELLOS<small data-t="church">KOPTISK-ORTODOXA KYRKAN</small></span></a>
-    <button class="menu-button" id="menuButton" aria-expanded="false" aria-controls="nav" data-t="menu">Meny</button>
-    <nav id="nav" aria-label="Huvudmeny">
-      <a href="#tro" data-t="navFaith">Vår tro</a><a href="#kalender" data-t="navCalendar">Kalender</a><a href="#gemenskap" data-t="navCommunity">Gemenskap</a><a href="#kontakt" data-t="navContact">Kontakt</a><a class="nav-login" href="#medlem" data-t="navLogin">Medlemssidor ↗</a>
-      <label class="sr-only" for="language" data-t="language">Språk</label><select id="language"><option value="sv">SV</option><option value="en">EN</option><option value="ar">العربية</option></select>
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#hem" aria-label="Hem">
+      <img src="assets/church-mark.svg" alt="">
+      <span><strong>ST. ANTONIUS &amp;<br>ST. KIRELLOS</strong><small>KOPTISK-ORTODOXA KYRKAN</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Huvudmeny">
+      <a class="nav-link active" href="#hem" data-i18n="home">Hem</a>
+      <button class="nav-group-title" type="button" aria-expanded="false" data-i18n="church">Kyrkan <span>+</span></button>
+      <div class="nav-submenu">
+        <a href="#tro" data-i18n="faith">Vår tro</a>
+        <a href="#historia" data-i18n="history">Kyrkans historia</a>
+        <a href="#antonius" data-i18n="anthony">St. Antonius</a>
+        <a href="#kirellos" data-i18n="kyrillos">Påve Kirellos VI</a>
+      </div>
+      <button class="nav-group-title" type="button" aria-expanded="false" data-i18n="newcomers">Ny i kyrkan <span>+</span></button>
+      <div class="nav-submenu">
+        <a href="#liturgi" data-i18n="liturgy">Gudomliga liturgin</a>
+        <a href="#tasbeha" data-i18n="tasbeha">Tasbeha &amp; lovsång</a>
+        <a href="#basilius">Den helige Basilius liturgi</a>
+        <a href="#gregorius">Den helige Gregorius liturgi</a>
+        <a href="#kyrillos-liturgi">Den helige Kyrillos liturgi</a>
+      </div>
+      <a class="nav-link" href="#kalender" data-i18n="calendar">Samlingar &amp; kalender</a>
+      <button class="nav-group-title" type="button" aria-expanded="false" data-i18n="community">Gemenskap <span>+</span></button>
+      <div class="nav-submenu">
+        <a href="#sunday-school">Söndagsskola</a><a href="#ungdom">Ungdom</a><a href="#kor">Kyrkokör</a>
+        <a href="#bibelstudier">Bibelstudier</a><a href="#barn">Barn</a><a href="#utflykter">Utflykter</a>
+        <a href="#taraneem">Taraneem-bibliotek</a><a href="#franco">Arabiska till Franco</a>
+      </div>
+      <a class="nav-link" href="#kontakt" data-i18n="contact">Kontakt</a>
+      <a class="nav-link" href="#sociala">Sociala medier</a>
     </nav>
+    <div class="sidebar-tools">
+      <button class="language-button" id="languageButton" type="button" aria-haspopup="listbox" aria-expanded="false">
+        <span id="languageLabel">SV</span><span aria-hidden="true">⌄</span>
+      </button>
+      <div class="language-menu" id="languageMenu" role="listbox">
+        <button type="button" data-language="sv" role="option">Svenska <small>SV</small></button>
+        <button type="button" data-language="en" role="option">English <small>EN</small></button>
+        <button type="button" data-language="ar" role="option">العربية <small>AR</small></button>
+      </div>
+      <button class="theme-button" id="themeButton" type="button" aria-label="Byt tema"><span id="themeIcon">☾</span></button>
+    </div>
+  </aside>
+
+  <header class="mobile-header">
+    <a class="brand" href="#hem"><img src="assets/church-mark.svg" alt=""><span><strong>ST. ANTONIUS &amp; ST. KIRELLOS</strong></span></a>
+    <button id="menuButton" type="button" aria-expanded="false" aria-controls="sidebar">Meny</button>
   </header>
-  <main>
+
+  <main class="main-content">
     <section class="hero" id="hem">
-      <div class="hero-art" aria-hidden="true"><div class="arch"><span>✣</span></div></div>
-      <div class="hero-inner"><p class="eyebrow" data-t="heroEyebrow">EN KYRKA FÖR ALLA GENERATIONER</p><h1 data-t="heroTitle">En plats för tro,<br>hopp och gemenskap.</h1><p class="hero-copy" data-t="heroCopy">Välkommen till St. Antonius och St. Kirellos koptisk-ortodoxa kyrka. Här finns en plats för dig.</p><div class="actions"><a class="button light" href="#kalender" data-t="heroCalendar">Se kalendern <span>↗</span></a><a class="text-link on-dark" href="#tro" data-t="heroExplore">Ny i kyrkan? Läs mer →</a></div></div>
-      <div class="hero-bottom"><span data-t="address">Kalkstensgatan 5</span><span data-t="welcome">VÄLKOMMEN PRECIS SOM DU ÄR</span></div>
+      <div class="hero-backdrop"></div>
+      <div class="hero-overlay"></div>
+      <div class="hero-copy">
+        <p class="eyebrow" data-i18n="welcome">Välkommen till kyrkan</p>
+        <h1 data-i18n="heroTitle">Låt ditt hjärta<br>finna ett hem.</h1>
+        <p data-i18n="heroText">Vi möts i bön, tro och gemenskap i den koptisk-ortodoxa traditionen.</p>
+        <div class="hero-actions">
+          <a class="button button-gold" href="#kalender" data-i18n="viewCalendar">Se kalendern</a>
+          <a class="text-button" href="#tro" data-i18n="newHere">Ny i kyrkan <span>→</span></a>
+        </div>
+      </div>
+      <div class="next-service">
+        <p data-i18n="nextService">Nästa gudstjänst</p><strong id="nextServiceName">Gudomlig liturgi</strong><div id="countdown" aria-live="polite">00 : 00 : 00 : 00</div>
+        <small>Söndag 08:15 · <span data-i18n="allWelcome">Alla är välkomna</span></small>
+      </div>
     </section>
-    <section class="intro section"><div><p class="eyebrow" data-t="introLabel">VÄLKOMMEN HEM</p><h2 data-t="introTitle">Tillsammans i<br>Kristus.</h2></div><div><p class="lead" data-t="introCopy">Kyrkan är mer än en byggnad. Den är en gemenskap där vi möts i bön, växer i tron och delar livet med varandra.</p><a class="text-link" href="#gemenskap" data-t="introLink">Upptäck vår gemenskap →</a></div></section>
-    <section class="schedule section" id="tider"><div class="section-heading"><div><p class="eyebrow" data-t="scheduleLabel">VI MÖTS I BÖN</p><h2 data-t="scheduleTitle">Veckans gudstjänster</h2></div><p data-t="scheduleNote">Kalendern visar ordinarie veckotider. Ändringar och högtider visas inte ännu.</p></div><div class="schedule-grid"><article><span data-t="sunday">SÖNDAG</span><h3 data-t="liturgy">Gudomlig liturgi</h3><p>08:15–11:00</p></article><article><span data-t="wednesday">ONSDAG</span><h3 data-t="liturgy">Gudomlig liturgi</h3><p>17:30–19:00</p></article><article><span data-t="friday">FREDAG</span><h3 data-t="liturgy">Gudomlig liturgi</h3><p>05:00–07:00</p></article><article><span data-t="monday">MÅNDAG</span><h3 data-t="praiseCoptic">Lovsång på koptiska</h3><p>17:30–19:00</p></article></div></section>
-    <section class="section faith" id="tro"><div class="section-heading"><div><p class="eyebrow" data-t="faithLabel">LÄR KÄNNA KYRKAN</p><h2 data-t="faithTitle">En levande tradition.</h2></div><p data-t="faithIntro">Oavsett om du är nyfiken eller vill fördjupa din tro är du välkommen att upptäcka mer.</p></div><div class="faith-layout"><div class="faith-art" aria-hidden="true"><span>✣</span></div><div class="accordion">
-      <details open><summary data-t="faithTab">Vår tro <span>+</span></summary><p data-t="faithText">Vi tror på en Gud: Fadern, Sonen och den helige Ande. Jesus Kristus är sann Gud och sann människa. Genom hans liv, död och uppståndelse erbjuds vi nytt liv. Bibeln, bönen, gudstjänsten och sakramenten är en del av kyrkans levande tradition.</p></details>
-      <details><summary data-t="historyTab">Kyrkans historia <span>+</span></summary><p data-t="historyText">Enligt kyrkans tradition förde evangelisten Markus kristendomen till Alexandria under det första århundradet. Kyrkan i Egypten har genom århundradena bevarat sin tro, liturgi och koptiska arv. I dag finns koptisk-ortodoxa församlingar över hela världen.</p></details>
-      <details><summary data-t="anthonyTab">St. Antonius den store <span>+</span></summary><p data-t="anthonyText">Antonius föddes i Egypten omkring år 251. Han valde ett liv i bön och enkelhet i öknen. Människor sökte hans vägledning, och han blev en förebild för det kristna klosterlivet. Enligt traditionen avled han år 356.</p></details>
-      <details><summary data-t="kyrillosTab">Påve Kirellos VI <span>+</span></summary><p data-t="kyrillosText">Påve Kirellos VI var den 116:e påven av Alexandria och ledde kyrkan 1959–1971. Han är ihågkommen för sitt böneliv, sin ödmjukhet och sin omsorg om människor. Han helgonförklarades 2013.</p></details>
-    </div></div></section>
-    <section class="section calendar-section" id="kalender"><div class="section-heading"><div><p class="eyebrow" data-t="calendarLabel">VAD HÄNDER HOS OSS?</p><h2 data-t="calendarTitle">Kyrkans kalender.</h2></div><p data-t="calendarIntro">Välj ett datum för att se dagens händelser och det koptiska datumet.</p></div><div class="calendar-layout"><div class="calendar"><div class="calendar-bar"><button id="prev" type="button" aria-label="Föregående månad">←</button><h3 id="month"></h3><button id="next" type="button" aria-label="Nästa månad">→</button></div><div id="weekdays" class="calendar-grid weekdays"></div><div id="days" class="calendar-grid"></div></div><div class="day-panel"><p class="eyebrow" data-t="selectedDay">VALD DAG</p><h3 id="selectedDate"></h3><p id="copticDate"></p><div id="dayEvents"></div><div class="synax"><h4 data-t="synaxTitle">Synaxarium</h4><p data-t="synaxText">Dagens svenska synaxarium är ännu inte tillgängligt. Innehållet behöver sammanställas och granskas innan det publiceras.</p></div></div></div></section>
-    <section class="section community" id="gemenskap"><div class="section-heading"><div><p class="eyebrow" data-t="communityLabel">HÄR FINNS EN PLATS FÖR DIG</p><h2 data-t="communityTitle">Vår gemenskap.</h2></div><p data-t="communityIntro">Vi möts i alla åldrar för att lära, sjunga, be och dela livet.</p></div><div class="community-grid"><article><span>01</span><h3 data-t="sundaySchool">Söndagsskola</h3><p data-t="schoolCopy">Dagis, lågstadiet, mellanstadiet, högstadiet och gymnasium.</p></article><article><span>02</span><h3 data-t="youth">Ungdom</h3><p data-t="youthCopy">Ungdomsaktivitet från 18:30. Dag meddelas senare.</p></article><article><span>03</span><h3 data-t="music">Sång & musik</h3><p data-t="musicCopy">Kyrkokör, taraneem och lovsång på koptiska, arabiska och svenska. Tid för arabisk och svensk lovsång meddelas senare.</p></article><article><span>04</span><h3 data-t="activities">Lära & umgås</h3><p data-t="activitiesCopy">Bibelstudier, barnverksamhet, utflykter och spel.</p></article></div></section>
-    <section class="section member-section" id="medlem"><div><p class="eyebrow" data-t="memberLabel">FÖR VÅR GEMENSKAP</p><h2 data-t="memberTitle">Medlemssidor.</h2><p data-t="memberCopy">Här ska medlemmar och ledare kunna samlas kring sin klass.</p><p class="notice" data-t="memberNotice">Inloggning och klassidor är inte aktiverade ännu. De behöver en säker databas och konfiguration innan de kan användas.</p></div><div class="member-art" aria-hidden="true">✣</div></section>
-    <section class="section contact" id="kontakt"><div><p class="eyebrow" data-t="contactLabel">VI FINNS HÄR</p><h2 data-t="contactTitle">Välkommen<br>till oss.</h2><p data-t="contactCopy">Vi ser fram emot att träffa dig.</p></div><div><div class="contact-item"><span data-t="visit">BESÖK OSS</span><p>Kalkstensgatan 5</p><a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=Kalkstensgatan+5" target="_blank" rel="noopener noreferrer" data-t="map">Visa på karta ↗</a></div><div class="contact-item"><span data-t="contactPeople">PRÄSTER & DIAKON</span><p data-t="contactPending">Kontaktuppgifter kommer senare.</p></div><div class="contact-item"><span data-t="social">SOCIALA MEDIER</span><p data-t="socialPending">Länkar kommer senare.</p></div></div></section>
+
+    <section class="quote-strip">
+      <p data-i18n="quote">“Vi samlas för att be, lära och växa tillsammans i Kristus.”</p>
+    </section>
+
+    <section class="section" id="tro">
+      <div class="section-heading"><p class="kicker" data-i18n="faith">Vår tro</p><h2 data-i18n="faithTitle">En tro i Kristus,<br>den helige och leve.</h2></div>
+      <article class="two-column">
+        <div class="feature-art faith-art" aria-hidden="true"><img src="assets/hero-iconostasis.svg" alt=""></div>
+        <div class="copy-column">
+          <h3 data-i18n="trinity">Treenigheten</h3>
+          <p>Den koptisk-ortodoxa kyrkan bekänner en Gud i tre personer: Fadern, Sonen och den helige Ande. Den nicenska trosbekännelsen är central. Kyrkan bekänner att Anden utgår från Fadern och inte ”och från Sonen”.</p>
+          <h3>Kristus</h3>
+          <p>Jesus Kristus är fullt Gud och fullt människa, förenade i en natur utan sammanblandning eller förändring. Denna lära, ofta kallad miafysitism, förnekar inte Kristi mänsklighet. Kyrkan avvisar läran att hans gudomliga natur skulle ha uppslukat hans mänskliga natur.</p>
+          <h3>Frälsning och liv i Kristus</h3>
+          <p>Genom Kristi människoblivande, kors, död och uppståndelse räddas människan från synd och död. Frälsningen är både förlåtelse och ett livslångt deltagande i Guds liv. Tro, nåd, bön och goda gärningar hör ihop.</p>
+          <h3>Bibeln och traditionen</h3>
+          <p>Skriften läses inom kyrkans levande apostoliska tradition. Gamla testamentet innehåller även de deuterokanoniska böckerna. Kyrkofädernas tolkningar, liturgin och de stora koncilierna hjälper kyrkan att bevara och förmedla tron.</p>
+          <h3>Sju sakrament</h3>
+          <p>Dop, smörjelse med helig olja, nattvard, bikt, de sjukas smörjelse, äktenskap och prästvigning. Barn döps genom nedsänkning. Vid nattvarden tror kyrkan att brödet och vinet verkligen blir Kristi kropp och blod.</p>
+          <h3>Maria och helgonen</h3>
+          <p>Maria vördas som <em>Theotokos</em>, Gudaföderskan. Helgon och martyrer är förebilder och kyrkans bevis på Guds nåd. Kyrkan ber om deras förbön, men tillbedjan riktas enbart till Gud.</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="section blue-section" id="historia">
+      <p class="kicker">Kyrkans historia</p><h2>Från Alexandria<br>till Norrköping.</h2>
+      <div class="history-grid">
+        <article><span>40–60-talet</span><h3>Evangelisten Markus</h3><p>Enligt traditionen grundade Markus kyrkan i Alexandria under det första århundradet och led senare martyrdöden där.</p></article>
+        <article><span>300-talet</span><h3>Ökenfäder och klosterliv</h3><p>Egypten blev centrum för kristet klosterliv. Antonius den store, Pachomios och många andra inspirerade en tradition av bön, enkelhet och gemenskap.</p></article>
+        <article><span>325–451</span><h3>Teologi och koncilier</h3><p>Kyrkoledare som Athanasios och Kyrillos försvarade tron på Kristus. Efter konciliet i Chalcedon 451 utvecklades en tydlig orientaliskt ortodox kyrkopati.</p></article>
+        <article><span>640-talet</span><h3>Ett levande arv</h3><p>Under muslimskt styre levde kopterna vidare med rätt att behålla sin tro, men periodvis med begränsningar och förföljelse. Koptiskan bevarades i gudstjänsten.</p></article>
+        <article><span>1800-talet</span><h3>Förnyelse</h3><p>Skolor, söndagsskola och klosterliv stärkte kyrkan. Påve Shenouda III ledde kyrkan 1971–2012 och många församlingar grundades utomlands.</p></article>
+        <article><span>2012–</span><h3>Idag</h3><p>Påve Tawadros II är den 118:e påven av Alexandria. Den koptisk-ortodoxa kyrkan finns i Sverige och i många delar av världen.</p></article>
+      </div>
+    </section>
+
+    <section class="section saints" id="antonius">
+      <article><div class="saint-art">S:t</div><div><p class="kicker">Munkarnas fader</p><h2>St. Antonius<br>den store</h2><p>Antonius föddes i Egypten omkring år 251. Efter sina föräldrars död hörde han enligt Athanasius av Alexandria Jesu ord om att sälja sina ägodelar och ge till de fattiga. Han valde ett liv i bön, avskildhet och enkelhet.</p><p>Han drog sig först tillbaka nära hembygden och senare djupare in i öknen. När människor sökte hans vägledning inspirerade hans liv många att leva i bön, arbete och askes. Han avled enligt traditionen omkring år 356.</p></div></article>
+    </section>
+    <section class="section saints" id="kirellos">
+      <article><div class="saint-art">P.K.</div><div><p class="kicker">116:e påven av Alexandria</p><h2>Påve Kirellos VI</h2><p>Azer Youssef Atta föddes i Egypten 1902. Han blev munk i Paromeosklostret 1928 och prästvigdes 1931. Som påve Kirellos VI ledde han kyrkan från 1959 till sin död 1971.</p><p>Han är ihågkommen för sitt intense böneliv, ödmjukhet och omsorg om människor. Kyrkan helgonförklarade honom 2013. Hans minnesdag firas den 9 mars enligt den gregorianska kalendern.</p></div></article>
+    </section>
+
+    <section class="section" id="liturgi">
+      <p class="kicker">Ny i kyrkan</p><h2>Gudomliga liturgin</h2>
+      <p class="lead">Liturgin är kyrkans viktigaste gudstjänst. Ordet betyder ungefär “folkets tjänst”. Här tackar vi Gud, hör hans ord och tar emot Kristi kropp och blod.</p>
+      <div class="tab-list" role="tablist">
+        <button class="tab active" type="button" data-tab="basil">St. Basileios</button>
+        <button class="tab" type="button" data-tab="gregory">St. Gregorius</button>
+        <button class="tab" type="button" data-tab="cyril">St. Kyrillos</button>
+      </div>
+      <div class="tab-panel active" id="basil">
+        <h3>Liturgin av den helige Basileios</h3>
+        <p>Används under större delen av året. Den är den vanligaste liturgin och bönorna är sammanfattade och djupt teologiska. Liturgins huvuddelar är Frambärandet av Lammet, Ordets liturgi och de troendes liturgi.</p>
+      </div>
+      <div class="tab-panel" id="gregory"><h3>Liturgin av den helige Gregorios</h3><p>Används främst vid stora högtider, till exempel jul, trettondagen och påsk. Den har en mer personlig ton om Kristi kärlek och rik sång.</p></div>
+      <div class="tab-panel" id="cyril"><h3>Liturgin av den helige Kyrillos (Markus)</h3><p>Kyrkans äldsta liturgi, med rötter hos evangelisten Markus. Den används ibland under stora fastan; idag används ofta ett urval av dess delar tillsammans med Basileios eller Gregorius.</p></div>
+      <div class="process-grid">
+        <article><span>01</span><h3>Frambärandet</h3><p>Altaret görs i ordning. Prästen väljer Lammet, det runda brödet som representerar Kristus. Vin blandat med vatten hälls i kalken.</p></article>
+        <article><span>02</span><h3>Ordets liturgi</h3><p>Rökelse och förböner följs av läsningar ur Paulus brev, de katolska breven, Apostlagärningarna och psalmer. Evangeliet och predikan hör till denna del.</p></article>
+        <article><span>03</span><h3>De troendes liturgi</h3><p>Trosbekännelsen, anaforan, heligt Helige Andes nedkallande, helgonens förbön, Fader vår, brödsbrytelsen och den heliga kommunionen.</p></article>
+      </div>
+    </section>
+
+    <section class="section light-section" id="tasbeha">
+      <p class="kicker">Ny i kyrkan</p><h2>Tasbeha – lovsången</h2>
+      <p class="lead">Tasbeha betyder lovprisning och avser oftast midnattslovsången. I klostren ber man den före gryningen. I församlingarna sjungs den ofta kvällen före liturgin.</p>
+      <div class="hoos-grid">
+        <article><span>Första hoos</span><h3>2 Mosebok 15:1–21</h3><p>Moses sång efter vandringen genom Röda havet: Gud räddar sitt folk.</p></article>
+        <article><span>Andra hoos</span><h3>Psalm 136</h3><p>Tacksägelse: Guds nåd varar för evigt.</p></article>
+        <article><span>Tredje hoos</span><h3>Daniel 3:52–90</h3><p>De tre unga männens lovsång i den brinnande ugnen.</p></article>
+        <article><span>Fjärde hoos</span><h3>Psalm 148–150</h3><p>Hela skapelsen prisar Herren.</p></article>
+      </div>
+      <p class="source-note">Daniel 3:52–90 finns inte i alla svenska bibelöversättningar. Texten räknas där till tilläggen till Daniel.</p>
+    </section>
+
+    <section class="section" id="kalender">
+      <div class="section-heading split"><div><p class="kicker">Samlingar &amp; kalender</p><h2>Det här händer.</h2></div><div><strong id="copticDate"></strong><p id="gregorianDate"></p></div></div>
+      <div class="calendar-shell">
+        <div class="calendar-toolbar"><button id="prevMonth" type="button" aria-label="Föregående månad">←</button><h3 id="calendarMonth"></h3><button id="nextMonth" type="button" aria-label="Nästa månad">→</button></div>
+        <div class="calendar-grid weekdays" id="weekdays"></div><div class="calendar-grid" id="calendarDays" role="grid"></div>
+      </div>
+      <div class="schedule-grid">
+        <article><span>Söndag</span><h3>Gudomlig liturgi</h3><p>08:15–11:00</p></article>
+        <article><span>Onsdag</span><h3>Gudomlig liturgi</h3><p>17:30–19:00</p></article>
+        <article><span>Fredag</span><h3>Gudomlig liturgi</h3><p>05:00–07:00</p></article>
+        <article><span>Måndag</span><h3>Lovsång på koptiska</h3><p>17:30–19:00</p></article>
+      </div>
+    </section>
+
+    <section class="section" id="synaxarium">
+      <p class="kicker">Koptiska kalendern &amp; synaxarium</p><h2>Helgonen för dagen.</h2>
+      <p id="synaxariumText">Den svenska synaxariumtexten för idag läses här när den har granskats och översatts. Källan kan vara St. Takla Haymanot-kyrkans synaxarium.</p>
+      <a class="text-button" href="https://st-takla.org/Saints-AR.html" target="_blank" rel="noreferrer">Öppna St. Takla-synaxariet <span>↗</span></a>
+    </section>
+
+    <section class="section community-section" id="ungdom">
+      <p class="kicker">Gemenskap</p><h2>En plats för alla.</h2>
+      <div class="community-grid">
+        <article id="sunday-school"><span>01</span><h3>Söndagsskola</h3><p>Dagis, lågstadiet, mellanstadiet, högstadiet och gymnasium.</p></article>
+        <article><span>02</span><h3>Ungdom</h3><p>Ungdomsaktivitet från 18:30.</p></article>
+        <article id="kor"><span>03</span><h3>Kyrkokör</h3><p>Kyrkans sång och gemensamma musikliv.</p></article>
+        <article id="bibelstudier"><span>04</span><h3>Bibelstudier</h3><p>En möjlighet att läsa Skriften tillsammans.</p></article>
+        <article id="barn"><span>05</span><h3>Barn</h3><p>Trygg verksamhet för kyrkans yngsta.</p></article>
+        <article id="utflykter"><span>06</span><h3>Utflykter</h3><p>Gemensamma aktiviteter utanför kyrkan.</p></article>
+      </div>
+    </section>
+
+    <section class="section library-section" id="taraneem">
+      <p class="kicker">Musik &amp; lovsång</p><h2>Taraneem-bibliotek</h2><p class="lead">Sök bland andliga sånger på koptiska, arabiska och svenska.</p>
+      <div class="library-toolbar"><input id="taraneemSearch" type="search" placeholder="Sök en taraneem"><button type="button" data-filter="alla">Alla</button><button type="button" data-filter="coptic">Koptiska</button><button type="button" data-filter="ar">Arabiska</button><button type="button" data-filter="sv">Svenska</button></div>
+      <div class="library-grid" id="taraneemList"><article data-language="ar"><span>Arabiska</span><h3>Marianeem</h3><p>Exempel i biblioteket.</p></article><article data-language="coptic"><span>Koptiska</span><h3>Lovsångskatalog</h3><p>Exempel i biblioteket.</p></article></div>
+    </section>
+
+    <section class="section" id="franco">
+      <p class="kicker">Arabiska med latinska bokstäver</p><h2>Franco</h2>
+      <p class="lead">Skriv på en enklare latinsk version av arabiska för meddelanden och sångtext.</p>
+      <textarea id="francoInput" rows="5" placeholder="اكتب بالعربية هنا…"></textarea>
+      <button class="button button-gold" id="copyFranco" type="button">Kopiera</button><p id="francoOutput" class="franco-output"></p>
+    </section>
+
+    <section class="section contact-section" id="kontakt">
+      <p class="kicker">Kontakta oss</p><h2>Vi finns här.</h2>
+      <div class="contact-grid">
+        <article><span>Präst</span><h3>Fr. Youhanna Botrous</h3><a href="tel:+46739575471">+46 73 957 54 71</a></article>
+        <article><span>Präst</span><h3>Fr. Anthony Mamdouh</h3><a href="tel:+46725931312">+46 72 593 13 12</a></article>
+        <article><span>Diakon</span><h3>Mina Youssef</h3><a href="tel:+46738990869">+46 73 899 08 69</a></article>
+      </div>
+      <div class="address-card"><div><span>Adress</span><h3>Kalkstensgatan 5,<br>603 56 Norrköping</h3></div><a class="button button-gold" href="https://maps.google.com/?q=Kalkstensgatan+5%2C+603+56+Norrk%C3%B6ping" target="_blank" rel="noreferrer">Visa på karta</a></div>
+    </section>
+
+    <section class="section social-section" id="sociala">
+      <p class="kicker">Sociala medier</p><h2>Följ kyrkan och KOUF.</h2>
+      <div class="social-grid">
+        <a href="https://www.facebook.com/Copticchurchnorrkoping" target="_blank" rel="noreferrer"><span>Facebook</span><strong>Kyrkans sida</strong></a>
+        <a href="https://www.instagram.com/stantonstkyro.kouf/" target="_blank" rel="noreferrer"><span>Instagram</span><strong>KOUF</strong></a>
+        <a href="https://www.tiktok.com/@stantoni_stkyrollos.kouf" target="_blank" rel="noreferrer"><span>TikTok</span><strong>KOUF</strong></a>
+      </div>
+    </section>
   </main>
-  <footer><span>✣ &nbsp; ST. ANTONIUS & ST. KIRELLOS</span><span data-t="footer">En gemenskap rotad i Kristus.</span><a href="#hem" data-t="top">Till toppen ↑</a></footer>
-  <script src="site.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
