@@ -7,6 +7,7 @@ const translations = {
   ar: { home:"الرئيسية",church:"الكنيسة",newcomers:"جديد في الكنيسة",liturgy:"القداس الإلهي",tasbeha:"التسبحة والتمجيد",calendar:"الاجتماعات والتقويم",community:"المجتمع",contact:"اتصل بنا",social:"وسائل التواصل",faith:"إيماننا",history:"تاريخ الكنيسة",anthony:"القديس أنطونيوس",kyrillos:"البابا كيرلس السادس",welcome:"أهلاً بك في الكنيسة",heroTitle:"دع قلبك<br>يجد مكاناً له.",heroText:"نجتمع للصلاة والإيمان والشركة ضمن التقليد القبطي الأرثوذكسي.",viewCalendar:"عرض التقويم",newHere:"جديد في الكنيسة",nextService:"الصلاة القادمة",allWelcome:"الجميع مرحب به",quote:"نلتقي للصلاة والتعلم والنمو معاً في المسيح.",faithTitle:"الإيمان بالمسيح<br>الإله الحي.",trinity:"الثالوث" }
 };
 Object.assign(translations.sv, {
+  musicAndLanguage: "Sång & språk",
   welcome: "Välkommen till vår församling",
   heroTitle: "Välkommen till<br><em>St. Antonius &amp;<br>St. Kirellos</em><br>koptisk-ortodoxa kyrkan",
   heroText: "Vi är en koptisk-ortodox gemenskap i Norrköping. Kom som du är och fira gudstjänst med oss.",
@@ -32,6 +33,7 @@ Object.assign(translations.sv, {
   backupDownload: "Ladda ner zip", backupView: "Visa filerna på GitHub ↗"
 });
 Object.assign(translations.en, {
+  musicAndLanguage: "Song & language",
   welcome: "Welcome to our parish",
   heroTitle: "Welcome to<br><em>St. Anthony &amp;<br>St. Kyrillos</em><br>Coptic Orthodox Church",
   heroText: "We are a Coptic Orthodox community in Norrköping. Come as you are and worship with us.",
@@ -57,6 +59,7 @@ Object.assign(translations.en, {
   backupDownload: "Download zip", backupView: "View files on GitHub ↗"
 });
 Object.assign(translations.ar, {
+  musicAndLanguage: "الترانيم واللغة",
   welcome: "أهلاً بكم في كنيستنا",
   heroTitle: "أهلاً بكم في<br><em>كنيسة الأنبا أنطونيوس<br>والبابا كيرلس</em><br>القبطية الأرثوذكسية",
   heroText: "نحن جماعة قبطية أرثوذكسية في نورشوبينغ. تعال كما أنت وصلِّ معنا.",
