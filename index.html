@@ -7,7 +7,7 @@
   <meta name="description" content="St. Antonius och St. Kirellos koptisk-ortodoxa kyrka i Norrköping.">
   <title>St. Antonius &amp; St. Kirellos</title>
   <link rel="icon" href="assets/church-logo.png" type="image/png">
-  <link rel="stylesheet" href="styles.css?v=20261226">
+  <link rel="stylesheet" href="styles.css?v=20261227">
 </head>
 <body>
   <aside class="sidebar" id="sidebar">
@@ -39,19 +39,24 @@
       <div class="nav-submenu">
         <a href="#liturgi" data-i18n="liturgy">Gudomliga liturgin</a>
         <a href="#tasbeha" data-i18n="tasbeha">Tasbeha &amp; lovsång</a>
-        <a href="#basilius">Den helige Basilius liturgi</a>
-        <a href="#gregorius">Den helige Gregorius liturgi</a>
-        <a href="#kyrillos-liturgi">Den helige Kyrillos liturgi</a>
+        <a href="#basil" data-open-tab="basil">Den helige Basilius liturgi</a>
+        <a href="#gregory" data-open-tab="gregory">Den helige Gregorius liturgi</a>
+        <a href="#cyril" data-open-tab="cyril">Den helige Kyrillos liturgi</a>
       </div>
       <a class="nav-link" href="#kalender" data-i18n="calendar">Samlingar &amp; kalender</a>
       <a class="nav-link" href="#koptiska-kalendern" data-i18n="copticCalendar">Koptiska kalendern</a>
       <a class="nav-link" href="#synaxarium" data-i18n="synaxarium">Synaxarium</a>
       <button class="nav-group-title" type="button" aria-expanded="false" data-i18n="community">Gemenskap <span>+</span></button>
       <div class="nav-submenu">
-        <a href="#sunday-school">Söndagsskola</a><a href="#ungdom">Ungdom</a><a href="#kor">Kyrkokör</a>
+        <a href="#sunday-school">Söndagsskola</a><a href="#ungdom">Ungdom</a>
         <a href="#bibelstudier">Bibelstudier</a><a href="#barn">Barn</a><a href="#utflykter">Utflykter</a>
-        <a href="#taraneem">Taraneem-bibliotek</a><a href="#franco">Arabiska till Franco</a>
+        <a href="#medlem" data-member-category="games" data-member-text="games">Spel</a>
+        <a href="#medlem" data-member-category="praise" data-member-text="praise">Lovsång</a>
       </div>
+      <a class="nav-link" href="#taraneem" data-member-text="taraneem">Taraneem-bibliotek</a>
+      <a class="nav-link" href="#franco" data-member-text="franco">Arabiska till Franco</a>
+      <a class="nav-link" href="#kor" data-member-text="choir">Kyrkokör</a>
+      <a class="nav-link" href="#medlem" data-member-text="members">Medlem &amp; ledare</a>
       <a class="nav-link" href="#kontakt" data-i18n="contact">Kontakt</a>
       <a class="nav-link" href="#sociala">Sociala medier</a>
       <a class="nav-link" href="#sakerhetskopia" data-i18n="backupNav">Säkerhetskopia</a>
@@ -186,6 +191,11 @@
       <div class="calendar-shell">
         <div class="calendar-toolbar"><button id="prevMonth" type="button" aria-label="Föregående månad">←</button><h3 id="calendarMonth"></h3><button id="nextMonth" type="button" aria-label="Nästa månad">→</button></div>
         <div class="calendar-grid weekdays" id="weekdays"></div><div class="calendar-grid" id="calendarDays" role="grid"></div>
+        <section class="calendar-events" aria-live="polite">
+          <h3 data-i18n="eventsOnDate">Händelser på valt datum</h3>
+          <div id="selectedEvents"></div>
+          <p class="source-note" data-i18n="regularEventsOnly">Här visas ordinarie veckotider. Ändringar och extra händelser visas inte ännu.</p>
+        </section>
       </div>
       <div class="schedule-grid">
         <article><span>Söndag</span><h3>Gudomlig liturgi</h3><p>08:15–11:00</p></article>
@@ -212,19 +222,21 @@
     <section class="section community-section" id="ungdom">
       <p class="kicker">Gemenskap</p><h2>En plats för alla.</h2>
       <div class="community-grid">
-        <article id="sunday-school"><span>01</span><h3>Söndagsskola</h3><p>Dagis, lågstadiet, mellanstadiet, högstadiet och gymnasium.</p></article>
-        <article><span>02</span><h3>Ungdom</h3><p>Ungdomsaktivitet från 18:30.</p></article>
-        <article id="kor"><span>03</span><h3>Kyrkokör</h3><p>Kyrkans sång och gemensamma musikliv.</p></article>
-        <article id="bibelstudier"><span>04</span><h3>Bibelstudier</h3><p>En möjlighet att läsa Skriften tillsammans.</p></article>
-        <article id="barn"><span>05</span><h3>Barn</h3><p>Trygg verksamhet för kyrkans yngsta.</p></article>
-        <article id="utflykter"><span>06</span><h3>Utflykter</h3><p>Gemensamma aktiviteter utanför kyrkan.</p></article>
+        <article id="sunday-school"><span>01</span><h3>Söndagsskola</h3><p>Dagis, lågstadiet, mellanstadiet, högstadiet och gymnasium.</p><a href="#medlem" data-member-category="sunday_school" data-member-text="classPosts">Klassens inlägg →</a></article>
+        <article><span>02</span><h3>Ungdom</h3><p>Ungdomsaktivitet från 18:30.</p><a href="#medlem" data-member-category="youth" data-member-text="classPosts">Klassens inlägg →</a></article>
+        <article id="kor"><span>03</span><h3>Kyrkokör</h3><p>Kyrkans sång och gemensamma musikliv.</p><a href="#medlem" data-member-category="choir" data-member-text="classPosts">Klassens inlägg →</a></article>
+        <article id="bibelstudier"><span>04</span><h3>Bibelstudier</h3><p>En möjlighet att läsa Skriften tillsammans.</p><a href="#medlem" data-member-category="bible" data-member-text="classPosts">Klassens inlägg →</a></article>
+        <article id="barn"><span>05</span><h3>Barn</h3><p>Trygg verksamhet för kyrkans yngsta.</p><a href="#medlem" data-member-category="children" data-member-text="classPosts">Klassens inlägg →</a></article>
+        <article id="utflykter"><span>06</span><h3>Utflykter</h3><p>Gemensamma aktiviteter utanför kyrkan.</p><a href="#medlem" data-member-category="outings" data-member-text="classPosts">Klassens inlägg →</a></article>
       </div>
     </section>
 
     <section class="section library-section" id="taraneem">
       <p class="kicker">Musik &amp; lovsång</p><h2>Taraneem-bibliotek</h2><p class="lead">Sök bland andliga sånger på koptiska, arabiska och svenska.</p>
       <div class="library-toolbar"><input id="taraneemSearch" type="search" placeholder="Sök en taraneem"><button type="button" data-filter="alla">Alla</button><button type="button" data-filter="coptic">Koptiska</button><button type="button" data-filter="ar">Arabiska</button><button type="button" data-filter="sv">Svenska</button></div>
-      <div class="library-grid" id="taraneemList"><article data-language="ar"><span>Arabiska</span><h3>Marianeem</h3><p>Exempel i biblioteket.</p></article><article data-language="coptic"><span>Koptiska</span><h3>Lovsångskatalog</h3><p>Exempel i biblioteket.</p></article></div>
+      <div class="library-grid" id="taraneemList"></div>
+      <p data-member-text="noSongs">Biblioteket innehåller inga publicerade sånger ännu.</p>
+      <p><a class="text-button" href="#medlem" data-member-category="taraneem" data-member-text="classPosts">Klassens inlägg →</a></p>
     </section>
 
     <section class="section" id="franco">
@@ -246,10 +258,72 @@
 
     <section class="section social-section" id="sociala">
       <p class="kicker">Sociala medier</p><h2>Följ kyrkan och KOUF.</h2>
+      <p data-member-text="koufDescription">Instagram och TikTok tillhör KOUF, Koptisk-ortodoxa ungdomsförbundet St. Antonius &amp; St. Kirellos. Facebook är kyrkans sida.</p>
       <div class="social-grid">
-        <a href="https://www.facebook.com/Copticchurchnorrkoping" target="_blank" rel="noreferrer"><span>Facebook</span><strong>Kyrkans sida</strong></a>
-        <a href="https://www.instagram.com/stantonstkyro.kouf/" target="_blank" rel="noreferrer"><span>Instagram</span><strong>KOUF</strong></a>
-        <a href="https://www.tiktok.com/@stantoni_stkyrollos.kouf" target="_blank" rel="noreferrer"><span>TikTok</span><strong>KOUF</strong></a>
+        <a href="https://www.facebook.com/Copticchurchnorrkoping" target="_blank" rel="noopener noreferrer"><span>Facebook</span><strong data-member-text="churchFacebook">Kyrkans sida ↗</strong></a>
+        <a href="https://www.instagram.com/stantonstkyro.kouf/" target="_blank" rel="noopener noreferrer"><span>Instagram</span><strong>KOUF · St. Antonius &amp; St. Kirellos ↗</strong></a>
+        <a href="https://www.tiktok.com/@stantoni_stkyrollos.kouf" target="_blank" rel="noopener noreferrer"><span>TikTok</span><strong>KOUF · St. Antonius &amp; St. Kirellos ↗</strong></a>
+      </div>
+    </section>
+    <section class="section member-area" id="medlem">
+      <p class="kicker" data-member-text="members">Medlem &amp; ledare</p>
+      <h2 data-member-text="memberTitle">Vår gemenskap online.</h2>
+      <p class="lead" data-member-text="memberIntro">Klassens inlägg, samtal och närvaro finns här.</p>
+      <p class="member-message" id="memberStatus" role="status" aria-live="polite"></p>
+      <div id="memberAuth" hidden>
+        <div class="member-auth-grid">
+          <form id="loginForm" class="member-card">
+            <h3 data-member-text="signIn">Logga in</h3>
+            <label><span data-member-text="email">E-post</span><input name="email" type="email" autocomplete="email" required></label>
+            <label><span data-member-text="password">Lösenord</span><input name="password" type="password" autocomplete="current-password" required></label>
+            <button class="button button-gold" type="submit" data-member-text="signIn">Logga in</button>
+          </form>
+          <form id="signupForm" class="member-card">
+            <h3 data-member-text="signUp">Skapa konto</h3>
+            <label><span data-member-text="displayName">Namn som visas</span><input name="display_name" maxlength="80" autocomplete="nickname" required></label>
+            <label><span data-member-text="email">E-post</span><input name="email" type="email" autocomplete="email" required></label>
+            <label><span data-member-text="password">Lösenord</span><input name="password" type="password" minlength="8" autocomplete="new-password" required></label>
+            <label><span data-member-text="yourClass">Din söndagsskoleklass</span><select name="class_id" data-school-select required></select></label>
+            <p class="source-note" data-member-text="classLocked">Klassvalet kan inte ändras på egen hand efter registreringen. Kontakta kyrkan om det blev fel.</p>
+            <button class="button button-gold" type="submit" data-member-text="signUp">Skapa konto</button>
+          </form>
+        </div>
+      </div>
+      <div id="memberSession" hidden>
+        <div class="member-toolbar">
+          <p id="memberIdentity"></p>
+          <button type="button" class="member-secondary" id="signOut" data-member-text="signOut">Logga ut</button>
+        </div>
+      </div>
+      <div id="memberDashboard" hidden>
+        <div class="member-toolbar">
+          <label><span data-member-text="viewClass">Visa klass</span><select id="memberClass"></select></label>
+          <label><span data-member-text="category">Verksamhet</span><select id="memberCategory"></select></label>
+        </div>
+        <p class="source-note" data-member-text="privatePosts">Inlägg och kommentarer visas bara för den valda klassen, dess ledare och ägaren.</p>
+        <form id="postForm" class="member-card" hidden>
+          <h3 data-member-text="newPost">Skriv ett inlägg</h3>
+          <label><span data-member-text="category">Verksamhet</span><select name="category" data-category-select required></select></label>
+          <label><span data-member-text="postTitle">Rubrik</span><input name="title" maxlength="160" required></label>
+          <label><span data-member-text="postBody">Inlägg</span><textarea name="body" maxlength="10000" rows="4" required></textarea></label>
+          <button class="button button-gold" type="submit" data-member-text="publish">Publicera</button>
+        </form>
+        <div id="memberPosts" class="member-posts"></div>
+        <section id="leaderPanel" class="member-card" hidden>
+          <h3 data-member-text="attendance">Närvaro &amp; klassöversikt</h3>
+          <label><span data-member-text="attendanceDate">Datum</span><input id="attendanceDate" type="date" required></label>
+          <div id="attendanceSummary"></div>
+          <form id="attendanceForm"><div id="attendanceList"></div><button class="button button-gold" type="submit" data-member-text="saveAttendance">Spara närvaro</button></form>
+        </section>
+        <section id="ownerPanel" class="member-card" hidden>
+          <h3 data-member-text="manageLeaders">Utse ledare</h3>
+          <form id="leaderForm">
+            <label><span data-member-text="member">Medlem</span><select id="leaderUser" required></select></label>
+            <label><span data-member-text="class">Klass</span><select id="leaderClass" data-school-select required></select></label>
+            <label class="member-check"><input id="leaderEnabled" type="checkbox"><span data-member-text="isLeader">Ledare för klassen</span></label>
+            <button class="button button-gold" type="submit" data-member-text="saveLeader">Spara ledarval</button>
+          </form>
+        </section>
       </div>
     </section>
     <section class="section light-section" id="sakerhetskopia">
@@ -264,6 +338,10 @@
     </section>
   </main>
   <script src="coptic-calendar.js?v=20261226"></script>
-  <script src="app.js?v=20261226"></script>
+  <script src="app.js?v=20261227"></script>
+  <script src="vendor/supabase.js"></script>
+  <script src="supabase-config.js?v=20261227"></script>
+  <script src="member-stats.js?v=20261227"></script>
+  <script src="member-ui.js?v=20261227"></script>
 </body>
 </html>

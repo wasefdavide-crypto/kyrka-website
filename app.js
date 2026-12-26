@@ -23,6 +23,9 @@ Object.assign(translations.sv, {
   lukeTitle: "Den helige Lukas Stylitens reliker", lukeText: "Kyrkan minns att den helige Lukas reliker fördes till Konstantinopel.",
   elijahTitle: "Den helige Elia från berget Bishaw", elijahText: "Kyrkan minns den helige Elias bortgång.",
   antonyTitle: "St. Antonius den stores bortgång", antonyText: "Antonius levde i Egypten och blev en förebild för det kristna klosterlivet genom sitt liv i bön och enkelhet.",
+  eventsOnDate: "Händelser på valt datum", regularEventsOnly: "Här visas ordinarie veckotider. Ändringar och extra händelser visas inte ännu.",
+  noRegularEvents: "Inga ordinarie händelser den här dagen.", weeklyEvent: "Återkommer varje vecka. Tiden kan ändras vid högtider.",
+  praiseCoptic: "Lovsång på koptiska",
   backupNav: "Säkerhetskopia", backupTitle: "Spara en egen kopia.",
   backupDescription: "Hämta de sparade projektfilerna från GitHub och spara zip-filen på din egen enhet. Du behöver vara inloggad på ett GitHub-konto som har tillgång till det privata repot.",
   backupLimit: "Kopian innehåller den senaste sparade versionen på projektets arbetsgren, inte chattens historik eller filer som inte finns i repot. Framtida ändringar ingår först när de har sparats där.",
@@ -45,6 +48,9 @@ Object.assign(translations.en, {
   lukeTitle: "The relics of St. Luke the Stylite", lukeText: "The Church commemorates the transfer of St. Luke's relics to Constantinople.",
   elijahTitle: "St. Elijah of Mount Bishaw", elijahText: "The Church commemorates the departure of St. Elijah.",
   antonyTitle: "The departure of St. Anthony the Great", antonyText: "Anthony lived in Egypt and became an example of Christian monastic life through prayer and simplicity.",
+  eventsOnDate: "Events on the selected date", regularEventsOnly: "Regular weekly times are shown here. Changes and additional events are not yet displayed.",
+  noRegularEvents: "No regular events on this day.", weeklyEvent: "Takes place weekly. Times may change on feast days.",
+  praiseCoptic: "Praise in Coptic",
   backupNav: "Backup", backupTitle: "Save your own copy.",
   backupDescription: "Download the saved project files from GitHub and keep the zip file on your device. You must be signed in to a GitHub account with access to the private repository.",
   backupLimit: "The copy contains the latest saved version on the project branch, not the chat history or files outside the repository. Future changes are included only after they are saved there.",
@@ -67,6 +73,9 @@ Object.assign(translations.ar, {
   lukeTitle: "رفات القديس لوقا العمودي", lukeText: "تذكر الكنيسة نقل رفات القديس لوقا إلى القسطنطينية.",
   elijahTitle: "القديس إيليا بجبل بشواو", elijahText: "تذكر الكنيسة نياحة القديس إيليا.",
   antonyTitle: "نياحة القديس أنطونيوس الكبير", antonyText: "عاش أنطونيوس في مصر وصار مثالاً للحياة الرهبانية المسيحية بصلاته وبساطته.",
+  eventsOnDate: "أحداث اليوم المختار", regularEventsOnly: "تظهر المواعيد الأسبوعية المعتادة هنا. لا تظهر التغييرات والفعاليات الإضافية بعد.",
+  noRegularEvents: "لا توجد فعاليات أسبوعية معتادة في هذا اليوم.", weeklyEvent: "موعد أسبوعي متكرر. قد يتغير في الأعياد.",
+  praiseCoptic: "تسبحة باللغة القبطية",
   backupNav: "نسخة احتياطية", backupTitle: "احتفظ بنسختك الخاصة.",
   backupDescription: "نزّل ملفات المشروع المحفوظة من GitHub واحتفظ بملف zip على جهازك. يجب تسجيل الدخول بحساب GitHub لديه صلاحية الوصول إلى المستودع الخاص.",
   backupLimit: "تحتوي النسخة على آخر إصدار محفوظ في فرع المشروع، ولا تحتوي على سجل المحادثة أو الملفات الموجودة خارج المستودع. لن تظهر التغييرات المستقبلية إلا بعد حفظها هناك.",
@@ -86,6 +95,7 @@ function setLanguage(language) {
   localStorage.setItem("church-language", language);
   renderCalendar();
   updateCountdown();
+  document.dispatchEvent(new CustomEvent("church:language", { detail: language }));
 }
 $("#languageLabel").textContent = savedLanguage.toUpperCase();
 
@@ -138,12 +148,19 @@ $$(".main-nav a, .sidebar-visit").forEach(link => link.addEventListener("click",
   link.classList.add("active");
 }));
 
-$$(".tab").forEach(button => button.addEventListener("click", () => {
+function activateWorshipTab(id) {
+  const button = $(`.tab[data-tab="${id}"]`);
+  const panel = document.getElementById(id);
+  if (!button || !panel) return;
   $$(".tab").forEach(tab => tab.classList.remove("active"));
   $$(".tab-panel").forEach(panel => panel.classList.remove("active"));
   button.classList.add("active");
-  $("#" + button.dataset.tab).classList.add("active");
-}));
+  panel.classList.add("active");
+}
+$$(".tab").forEach(button => button.addEventListener("click", () => activateWorshipTab(button.dataset.tab)));
+$$("[data-open-tab]").forEach(link => link.addEventListener("click", () => activateWorshipTab(link.dataset.openTab)));
+window.addEventListener("hashchange", () => activateWorshipTab(location.hash.slice(1)));
+activateWorshipTab(location.hash.slice(1));
 
 function todayInChurch() {
   const parts = new Intl.DateTimeFormat("en-US", {
@@ -202,7 +219,7 @@ function renderCopticCalendar() {
     container.append(article);
   }
 }
-const schedule = {0:{name:"Gudomlig liturgi",time:"08:15–11:00"},1:{name:"Lovsång på koptiska",time:"17:30–19:00"},3:{name:"Gudomlig liturgi",time:"17:30–19:00"},5:{name:"Gudomlig liturgi",time:"05:00–07:00"}};
+const schedule = {0:{name:"divineLiturgy",time:"08:15–11:00"},1:{name:"praiseCoptic",time:"17:30–19:00"},3:{name:"divineLiturgy",time:"17:30–19:00"},5:{name:"divineLiturgy",time:"05:00–07:00"}};
 function renderCalendar() {
   const lang = document.documentElement.lang;
   const locale = lang === "ar" ? "ar-EG" : lang === "en" ? "en-GB" : "sv-SE";
@@ -217,6 +234,22 @@ function renderCalendar() {
   const count=new Date(year,month+1,0).getDate();
   for(let day=1;day<=count;day++){const date=new Date(year,month,day,12);const button=document.createElement("button");button.type="button";button.textContent=day;button.setAttribute("aria-label",new Intl.DateTimeFormat(locale,{dateStyle:"full"}).format(date));button.setAttribute("aria-pressed",String(date.toDateString()===selectedDate.toDateString()));if(schedule[date.getDay()])button.classList.add("has-event");if(date.toDateString()===selectedDate.toDateString())button.classList.add("selected");button.addEventListener("click",()=>{selectedDate=date;renderCalendar();});grid.append(button)}
   $("#gregorianDate").textContent=new Intl.DateTimeFormat(locale,{dateStyle:"long"}).format(selectedDate);
+  const eventContainer = $("#selectedEvents");
+  eventContainer.replaceChildren();
+  const event = schedule[selectedDate.getDay()];
+  if (event) {
+    const details = document.createElement("details");
+    const summary = document.createElement("summary");
+    summary.textContent = `${translations[lang][event.name]} · ${event.time}`;
+    const description = document.createElement("p");
+    description.textContent = translations[lang].weeklyEvent;
+    details.append(summary, description);
+    eventContainer.append(details);
+  } else {
+    const message = document.createElement("p");
+    message.textContent = translations[lang].noRegularEvents;
+    eventContainer.append(message);
+  }
   renderCopticCalendar();
 }
 $("#prevMonth").addEventListener("click",()=>{shownMonth=new Date(shownMonth.getFullYear(),shownMonth.getMonth()-1,1);renderCalendar()});

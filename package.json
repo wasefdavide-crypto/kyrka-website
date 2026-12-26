@@ -1,0 +1,11 @@
+{
+  "name": "st-antonius-kirellos",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "test": "node --test coptic-calendar.test.cjs member-ui.test.cjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.121.0"
+  }
+}
