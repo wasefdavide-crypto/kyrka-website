@@ -18,12 +18,12 @@ visar att publicerat innehåll saknas.
 
 ## Medlemssystem
 
-Medlemssidorna är förberedda för Supabase men fungerar inte förrän ett eget
-projekt har konfigurerats. Klassinlägg och kommentarer är bara tillgängliga
+Medlemssidorna ansluter till Supabase-projektet som anges i
+`supabase-config.js`. Klassinlägg och kommentarer är bara tillgängliga
 för klassens medlemmar, dess utsedda ledare och ägaren. Endast ledare för
 klassen och ägaren kan se eller spara klassens närvaro. Ägaren tilldelar
 ledare per klass. Registreringen väljer exakt en klass och medlemmar kan inte
-själva ändra den efteråt.
+själva ändra den efteråt. Så här konfigureras ett nytt projekt:
 
 1. Skapa ett nytt Supabase-projekt. Kör `supabase/member-system.sql` en gång
    i projektets SQL Editor. Kör inte skriptet i ett befintligt projekt utan
