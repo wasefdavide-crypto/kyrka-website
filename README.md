@@ -9,7 +9,8 @@ katalogen med valfri statisk webbserver.
 Sidan innehåller kyrkans troslära, historia, helgon, gudstjänstinformation,
 liturgi/Tasbeha-förklaringar, kalender, koptiskt datum, synaxarium,
 gemenskap, Taraneem-bibliotek, Franco-konvertering, kontakt och sociala länkar.
-Språk och tema sparas lokalt i webbläsaren.
+Startsidan har ett bildspel som kan pausas och styras manuellt. Språk och tema
+sparas lokalt i webbläsaren.
 
 Synaxariet innehåller för närvarande endast korta sammanfattningar för
 17 Kiahk och 22 Toba och är inte en fullständig lista över dagens minnen.

@@ -7,7 +7,7 @@
   <meta name="description" content="St. Antonius och St. Kirellos koptisk-ortodoxa kyrka i Norrköping.">
   <title>St. Antonius &amp; St. Kirellos</title>
   <link rel="icon" href="assets/church-logo.png" type="image/png">
-  <link rel="stylesheet" href="styles.css?v=20261227">
+  <link rel="stylesheet" href="styles.css?v=20261228">
 </head>
 <body>
   <aside class="sidebar" id="sidebar">
@@ -111,6 +111,28 @@
         <p class="coptic-gregorian" id="todayGregorianDate"></p>
       </div>
       <a class="button button-gold" href="#synaxarium" id="readTodaySynaxarium" data-i18n="readSynaxarium">Läs dagens synaxarium →</a>
+    </section>
+    <section class="church-gallery" aria-labelledby="church-gallery-heading">
+      <div class="church-gallery-heading">
+        <p class="kicker" data-i18n="galleryKicker">Vår församling</p>
+        <h2 id="church-gallery-heading" data-i18n="galleryTitle">Bilder från vår kyrka.</h2>
+      </div>
+      <div class="church-gallery-stage">
+        <figure class="church-gallery-slide active" aria-hidden="false"><img src="assets/church-gallery-01.webp" alt="" loading="lazy" decoding="async"><figcaption data-i18n="galleryChurch">Kyrkorummet</figcaption></figure>
+        <figure class="church-gallery-slide" aria-hidden="true"><img src="assets/church-gallery-02.webp" alt="" loading="lazy" decoding="async"><figcaption data-i18n="galleryNativity">Julkrubban</figcaption></figure>
+        <figure class="church-gallery-slide" aria-hidden="true"><img src="assets/church-gallery-03.webp" alt="" loading="lazy" decoding="async"><figcaption data-i18n="galleryService">Gudstjänst i kyrkan</figcaption></figure>
+        <figure class="church-gallery-slide" aria-hidden="true"><img src="assets/church-gallery-04.webp" alt="" loading="lazy" decoding="async"><figcaption data-i18n="galleryClergy">Församlingen samlad i kyrkan</figcaption></figure>
+        <figure class="church-gallery-slide" aria-hidden="true"><img src="assets/church-gallery-05.webp" alt="" loading="lazy" decoding="async"><figcaption data-i18n="galleryCommunity">Gemenskap utomhus</figcaption></figure>
+        <figure class="church-gallery-slide" aria-hidden="true"><img src="assets/church-gallery-06.webp" alt="" loading="lazy" decoding="async"><figcaption data-i18n="galleryTrip">På utflykt tillsammans</figcaption></figure>
+        <figure class="church-gallery-slide" aria-hidden="true"><img src="assets/church-gallery-07.webp" alt="" loading="lazy" decoding="async"><figcaption data-i18n="galleryPerformance">En föreställning i kyrkan</figcaption></figure>
+      </div>
+      <div class="church-gallery-controls" id="galleryControls" hidden>
+        <button type="button" id="galleryPrevious" data-i18n="galleryPrevious">Föregående</button>
+        <span id="galleryCounter">1 / 7</span>
+        <button type="button" id="galleryNext" data-i18n="galleryNext">Nästa</button>
+        <button type="button" id="galleryToggle" data-i18n="galleryPause">Pausa bildspel</button>
+      </div>
+      <p class="sr-only" id="galleryAnnouncement" aria-live="polite" aria-atomic="true"></p>
     </section>
     <section class="quote-strip">
       <p data-i18n="quote">“Vi samlas för att be, lära och växa tillsammans i Kristus.”</p>
@@ -341,7 +363,7 @@
     </section>
   </main>
   <script src="coptic-calendar.js?v=20261226"></script>
-  <script src="app.js?v=20261227"></script>
+  <script src="app.js?v=20261228"></script>
   <script src="vendor/supabase.js"></script>
   <script src="supabase-config.js?v=20261227"></script>
   <script src="member-stats.js?v=20261227"></script>

@@ -120,3 +120,18 @@
 .calendar-events h3{font-size:1.55rem;margin-bottom:12px}
 .calendar-events summary{cursor:pointer;font-weight:600}
 .calendar-events details p{color:var(--muted)}
+.church-gallery{padding:80px 7%;background:var(--paper)}
+.church-gallery-heading{margin-bottom:28px}
+.church-gallery-heading h2{font-size:clamp(2.5rem,4vw,4.2rem);margin-bottom:0}
+.church-gallery-stage{position:relative;aspect-ratio:16/9;max-height:650px;overflow:hidden;background:#102538}
+.church-gallery-slide{position:absolute;inset:0;margin:0;opacity:0;transition:opacity 1.2s ease;pointer-events:none}
+.church-gallery-slide.active{opacity:1}
+.church-gallery-slide img{width:100%;height:100%;object-fit:contain;display:block}
+.church-gallery-slide figcaption{position:absolute;inset:auto 0 0;padding:38px 20px 14px;background:linear-gradient(transparent,rgba(8,24,38,.85));color:#fff;font-size:.85rem}
+.church-gallery-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px}
+.church-gallery-controls button{border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:9px 14px}
+.church-gallery-controls button:hover,.church-gallery-controls button:focus-visible{border-color:var(--gold)}
+.church-gallery-controls span{font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}
+#galleryToggle{margin-inline-start:auto}
+@media(max-width:760px){.church-gallery{padding:55px 6%}.church-gallery-stage{aspect-ratio:4/3}.church-gallery-controls{gap:7px}.church-gallery-controls button{padding:8px 10px;font-size:.8rem}}
+@media(prefers-reduced-motion:reduce){.church-gallery-slide{transition:none}}

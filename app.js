@@ -8,6 +8,11 @@ const translations = {
 };
 Object.assign(translations.sv, {
   musicAndLanguage: "Sång & språk",
+  galleryKicker: "Vår församling", galleryTitle: "Bilder från vår kyrka.",
+  galleryPrevious: "Föregående", galleryNext: "Nästa", galleryPause: "Pausa bildspel", galleryPlay: "Starta bildspel",
+  galleryChurch: "Kyrkorummet", galleryNativity: "Julkrubban", galleryService: "Gudstjänst i kyrkan",
+  galleryClergy: "Församlingen samlad i kyrkan", galleryCommunity: "Gemenskap utomhus",
+  galleryTrip: "På utflykt tillsammans", galleryPerformance: "En föreställning i kyrkan",
   welcome: "Välkommen till vår församling",
   heroTitle: "Välkommen till<br><em>St. Antonius &amp;<br>St. Kirellos</em><br>koptisk-ortodoxa kyrkan",
   heroText: "Vi är en koptisk-ortodox gemenskap i Norrköping. Kom som du är och fira gudstjänst med oss.",
@@ -34,6 +39,11 @@ Object.assign(translations.sv, {
 });
 Object.assign(translations.en, {
   musicAndLanguage: "Song & language",
+  galleryKicker: "Our parish", galleryTitle: "Images from our church.",
+  galleryPrevious: "Previous", galleryNext: "Next", galleryPause: "Pause slideshow", galleryPlay: "Play slideshow",
+  galleryChurch: "Inside the church", galleryNativity: "The nativity scene", galleryService: "Worship in church",
+  galleryClergy: "The parish gathered in church", galleryCommunity: "Fellowship outdoors",
+  galleryTrip: "An outing together", galleryPerformance: "A performance in church",
   welcome: "Welcome to our parish",
   heroTitle: "Welcome to<br><em>St. Anthony &amp;<br>St. Kyrillos</em><br>Coptic Orthodox Church",
   heroText: "We are a Coptic Orthodox community in Norrköping. Come as you are and worship with us.",
@@ -60,6 +70,11 @@ Object.assign(translations.en, {
 });
 Object.assign(translations.ar, {
   musicAndLanguage: "الترانيم واللغة",
+  galleryKicker: "كنيستنا", galleryTitle: "صور من كنيستنا.",
+  galleryPrevious: "السابق", galleryNext: "التالي", galleryPause: "إيقاف عرض الصور", galleryPlay: "تشغيل عرض الصور",
+  galleryChurch: "داخل الكنيسة", galleryNativity: "مغارة الميلاد", galleryService: "الصلاة في الكنيسة",
+  galleryClergy: "اجتماع الكنيسة", galleryCommunity: "شركة في الهواء الطلق",
+  galleryTrip: "رحلة معاً", galleryPerformance: "عرض في الكنيسة",
   welcome: "أهلاً بكم في كنيستنا",
   heroTitle: "أهلاً بكم في<br><em>كنيسة الأنبا أنطونيوس<br>والبابا كيرلس</em><br>القبطية الأرثوذكسية",
   heroText: "نحن جماعة قبطية أرثوذكسية في نورشوبينغ. تعال كما أنت وصلِّ معنا.",
@@ -316,6 +331,35 @@ function updateCountdown(){
   $("#nextServiceDate").textContent = new Intl.DateTimeFormat(locale,{timeZone:churchTimeZone,weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"}).format(target);
 }
 setLanguage(savedLanguage);setInterval(updateCountdown,1000);
+
+const gallerySlides = $$(".church-gallery-slide");
+const galleryToggle = $("#galleryToggle");
+const galleryCounter = $("#galleryCounter");
+const galleryAnnouncement = $("#galleryAnnouncement");
+let galleryIndex = 0;
+let galleryPlaying = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let galleryTimer;
+function showGallerySlide(index, announce = false) {
+  galleryIndex = (index + gallerySlides.length) % gallerySlides.length;
+  gallerySlides.forEach((slide, i) => {
+    slide.classList.toggle("active", i === galleryIndex);
+    slide.setAttribute("aria-hidden", String(i !== galleryIndex));
+  });
+  galleryCounter.textContent = `${galleryIndex + 1} / ${gallerySlides.length}`;
+  if (announce) galleryAnnouncement.textContent = `${galleryCounter.textContent}: ${$("figcaption", gallerySlides[galleryIndex]).textContent}`;
+}
+function updateGalleryPlayback() {
+  clearInterval(galleryTimer);
+  galleryToggle.dataset.i18n = galleryPlaying ? "galleryPause" : "galleryPlay";
+  galleryToggle.textContent = translations[document.documentElement.lang][galleryToggle.dataset.i18n];
+  if (galleryPlaying && !document.hidden) galleryTimer = setInterval(() => showGallerySlide(galleryIndex + 1), 6500);
+}
+$("#galleryPrevious").addEventListener("click", () => { galleryPlaying = false; showGallerySlide(galleryIndex - 1, true); updateGalleryPlayback(); });
+$("#galleryNext").addEventListener("click", () => { galleryPlaying = false; showGallerySlide(galleryIndex + 1, true); updateGalleryPlayback(); });
+galleryToggle.addEventListener("click", () => { galleryPlaying = !galleryPlaying; updateGalleryPlayback(); });
+document.addEventListener("visibilitychange", updateGalleryPlayback);
+$("#galleryControls").hidden = false;
+updateGalleryPlayback();
 
 const taraneemSearch=$("#taraneemSearch");
 function filterTaraneem(){
