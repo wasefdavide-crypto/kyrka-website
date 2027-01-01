@@ -332,46 +332,6 @@ function updateCountdown(){
 }
 setLanguage(savedLanguage);setInterval(updateCountdown,1000);
 
-const gallerySlides = $$(".church-gallery-slide");
-const galleryToggle = $("#galleryToggle");
-const galleryCounter = $("#galleryCounter");
-const galleryAnnouncement = $("#galleryAnnouncement");
-let galleryIndex = 0;
-let galleryPlaying = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-let galleryTimer;
-function showGallerySlide(index, announce = false) {
-  galleryIndex = (index + gallerySlides.length) % gallerySlides.length;
-  gallerySlides.forEach((slide, i) => {
-    slide.classList.toggle("active", i === galleryIndex);
-    slide.setAttribute("aria-hidden", String(i !== galleryIndex));
-  });
-  galleryCounter.textContent = `${galleryIndex + 1} / ${gallerySlides.length}`;
-  if (announce) galleryAnnouncement.textContent = `${galleryCounter.textContent}: ${$("figcaption", gallerySlides[galleryIndex]).textContent}`;
-}
-function updateGalleryPlayback() {
-  clearInterval(galleryTimer);
-  galleryToggle.dataset.i18n = galleryPlaying ? "galleryPause" : "galleryPlay";
-  galleryToggle.textContent = translations[document.documentElement.lang][galleryToggle.dataset.i18n];
-  if (galleryPlaying && !document.hidden) galleryTimer = setInterval(() => showGallerySlide(galleryIndex + 1), 6500);
-}
-$("#galleryPrevious").addEventListener("click", () => { galleryPlaying = false; showGallerySlide(galleryIndex - 1, true); updateGalleryPlayback(); });
-$("#galleryNext").addEventListener("click", () => { galleryPlaying = false; showGallerySlide(galleryIndex + 1, true); updateGalleryPlayback(); });
-galleryToggle.addEventListener("click", () => { galleryPlaying = !galleryPlaying; updateGalleryPlayback(); });
-document.addEventListener("visibilitychange", updateGalleryPlayback);
-$("#galleryControls").hidden = false;
-updateGalleryPlayback();
-
-const taraneemSearch=$("#taraneemSearch");
-function filterTaraneem(){
-  const query=taraneemSearch.value.trim().toLower();
-  $$("#taraneemList article").forEach(card=>card.hidden=!card.textContent.toLower().includes(query));
-}
-taraneemSearch.addEventListener("input",filterTaraneem);
-$$("[data-filter]").forEach(button=>button.addEventListener("click",()=>{
-  const filter=button.dataset.filter;
-  $$("#taraneemList article").forEach(card=>card.hidden=filter!=="alla"&&card.dataset.language!==filter);
-}));
-
 const francoMap={"ا":"a","أ":"a","إ":"e","آ":"aa","ب":"b","ت":"t","ث":"th","ج":"g","ح":"7","خ":"5","د":"d","ذ":"th","ر":"r","ز":"z","س":"s","ش":"sh","ص":"9","ض":"d","ط":"6","ظ":"z","ع":"3","غ":"gh","ف":"f","ق":"2","ك":"k","ل":"l","م":"m","ن":"n","ه":"h","و":"w","ي":"y","ة":"a","ى":"a"," ":" ","\n":"\n"};
 $("#francoInput").addEventListener("input",event=>{$("#francoOutput").textContent=[...event.target.value].map(char=>francoMap[char]||char).join("")});
 $("#copyFranco").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("#francoOutput").textContent);$("#copyFranco").textContent="Kopierad"}catch(e){$("#copyFranco").textContent="Markera texten"}});

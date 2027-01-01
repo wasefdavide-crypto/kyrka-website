@@ -50,6 +50,7 @@
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media(max-width:980px) and (min-width:761px){:root{--sidebar:230px}.hero h1{font-size:clamp(3.5rem,5.3vw,5rem)}.hero-copy{left:6%}}
 @media(max-width:760px){
+  body{overflow-x:hidden}
   :root{--sidebar:0px}
   .sidebar{width:min(86vw,320px)}
   .mobile-header{height:72px;padding:8px 10px;border-bottom:1px solid #ffffff2b}
@@ -124,6 +125,155 @@
 .member-graph-present{background:#38855c}.member-graph-absent{background:#a03a46}.member-graph-unmarked{background:#a8b2b5}
 .member-graph-description{color:var(--muted);font-size:.83rem}
 @media(max-width:760px){.member-auth-grid{grid-template-columns:1fr}}
+/* High-class reference styling shared by Hymnify, Taraneem and classroom demos. */
+img{max-width:100%}
+body:not(.dark){background:linear-gradient(135deg,#edf6fb 0%,#dceaf4 46%,#eef7fb 100%)}
+body:not(.dark) .main-content{background:linear-gradient(145deg,#edf6fb 0%,#dceaf4 58%,#edf4f8 100%)}
+body:not(.dark) .section{background:linear-gradient(145deg,#eff7fb 0%,#dfeaf3 100%)}
+body:not(.dark) .library-section,body:not(.dark) .hymnify-section,body:not(.dark) .classroom-section{color:#18364a}
+body:not(.dark) .hymnify-section{background:linear-gradient(145deg,#102c46,#153e5e 58%,#8d7544)}
+body:not(.dark) .hymnify-reader,body:not(.dark) .hymnify-list{background:rgba(8,31,52,.88)}
+body:not(.dark) .classroom-shell{background:linear-gradient(145deg,#d8e8f3,#edf6fb)}
+body:not(.dark) .taraneem-card{background:rgba(255,255,255,.78)}
+body:not(.dark) .taraneem-card summary{color:#17364c}
+.hymnify-section{background:linear-gradient(145deg,#0b2238,#123955 68%,#7f6941);color:#fff;padding:110px 7%}
+.hymnify-topline{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:38px}
+.hymnify-topline h2{margin:10px 0 14px}
+.hymnify-topline .lead{margin:0;color:#d4dde3}
+.hymnify-edition{font-size:.58rem;text-transform:uppercase;letter-spacing:.16em;color:#dcc48c;border-bottom:1px solid #dcc48c55;padding-bottom:8px}
+.hymnify-shell{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:610px;border:1px solid #b9d0d94d;background:#091e32;box-shadow:0 28px 80px #06111f55}
+.hymnify-list{border-right:1px solid #ffffff1c;padding:22px}
+.hymnify-list-heading{display:flex;justify-content:space-between;gap:12px;font-size:.68rem;text-transform:uppercase;letter-spacing:.12em;color:#b9c8d1;margin-bottom:16px}
+.hymnify-list-heading b{color:#e1c77f}
+.hymnify-list button{width:100%;display:flex;gap:12px;text-align:left;align-items:flex-start;border:0;border-bottom:1px solid #ffffff14;background:transparent;color:#b9c8d1;padding:14px 8px}
+.hymnify-list button span{font-size:.62rem;color:#d0b36f}
+.hymnify-list button strong{font:500 1rem/1.35 Georgia,serif;color:inherit}
+.hymnify-list button.active{background:linear-gradient(90deg,#d5b56e25,#ffffff08);color:#fff;border-left:2px solid #d5b56e}
+.hymnify-reader{padding:42px 48px 54px}
+.hymnify-meta{display:flex;justify-content:space-between;align-items:center;gap:18px;border-bottom:1px solid #ffffff17;padding-bottom:18px;margin-bottom:26px}
+.hymnify-meta p{margin:0;font-size:.62rem;text-transform:uppercase;letter-spacing:.12em;color:#bfcdd5}
+.hymnify-tabs{display:flex;gap:3px}
+.hymnify-tabs button{border:1px solid #ffffff20;background:#ffffff08;color:#cdd8dd;padding:9px 12px;font-size:.72rem}
+.hymnify-tabs button.active{background:#d5b56e;color:#10283a;border-color:#d5b56e}
+.hymnify-reader h3{font-size:clamp(2.1rem,4vw,4.2rem);line-height:1.05;margin:0 0 24px;color:#e8edf0}
+.hymnify-lyrics{display:none;max-width:900px;color:#e5ebed}
+.hymnify-lyrics.active{display:block}
+.hymnify-lyrics p{font-size:1.12rem;line-height:2.1;border-bottom:1px solid #ffffff12;padding:8px 0;margin:0}
+.hymnify-lyrics[data-hymn-panel=coptic],.hymnify-lyrics[data-hymn-panel=coptic] p{font-size:1.35rem}
+.hymnify-arabic{text-align:right}
+.library-heading{display:flex;align-items:end;justify-content:space-between}
+.library-heading h2{margin:10px 0 18px}
+.library-count{color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.12em}
+.library-toolbar input{height:52px;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:0 16px}
+.library-grid{display:flex;flex-direction:column;gap:10px}
+.taraneem-card{border:1px solid var(--line);background:var(--paper);overflow:hidden}
+.taraneem-card summary{display:grid;grid-template-columns:1.2fr 1fr .8fr;gap:18px;align-items:center;list-style:none;cursor:pointer;padding:20px 22px;font-family:Georgia,serif}
+.taraneem-card summary::-webkit-details-marker{display:none}
+.taraneem-card summary::after{content:"+";justify-self:end;color:#c69a45;font-size:1.35rem}
+.taraneem-card[open] summary::after{content:"−"}
+.taraneem-franco{font-size:1.25rem;font-weight:700;color:#17364c}
+.taraneem-swedish{font-size:1.05rem;color:#40596b}
+.taraneem-arabic{text-align:right;font-size:1.05rem;color:#17364c}
+.taraneem-card[open]{border-color:#c69a45}
+.taraneem-versions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+.taraneem-versions section{padding:22px;border-right:1px solid var(--line)}
+.taraneem-versions section:last-child{border-right:0}
+.taraneem-versions h3{font-size:.95rem;color:#c69a45;margin-bottom:12px}
+.taraneem-versions p{margin:0;line-height:2.05;white-space:normal;color:var(--ink)}
+body.dark .taraneem-franco,body.dark .taraneem-arabic,body.dark .taraneem-swedish{color:#eef3f5}
+body.dark .hymnify-section{background:linear-gradient(145deg,#071827,#102f49 65%,#5f5031)}
+
+.classroom-section{background:linear-gradient(145deg,#edf6fb,#dceaf4)}
+.demo-banner{display:flex;justify-content:space-between;gap:18px;align-items:center;background:linear-gradient(90deg,#123b5a,#1c5a78);color:#fff;border-radius:3px;padding:13px 18px;margin:-35px 0 38px;font-size:.74rem}
+.demo-banner strong{color:#e5ca86;letter-spacing:.08em}
+.classroom-heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:28px}
+.classroom-heading h2{margin:10px 0 12px}
+.demo-exit{border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:10px 14px}
+.classroom-shell{border:1px solid #aebdcc;border-radius:4px;background:rgba(255,255,255,.82);box-shadow:0 24px 60px #5c75822e;overflow:hidden}
+.classroom-toolbar{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:22px;background:linear-gradient(135deg,#153b57,#1c5877);color:#fff}
+.classroom-identity{display:flex;align-items:center;gap:12px}
+.classroom-identity img{width:44px;height:44px;border-radius:50%}
+.classroom-identity strong{display:block;font-size:.68rem;letter-spacing:.12em}
+.classroom-identity span{display:block;color:#d1bb86;font-size:.58rem;text-transform:uppercase;letter-spacing:.1em;margin-top:4px}
+.classroom-selectors{display:flex;gap:12px}
+.classroom-selectors label,.classroom-toolbar label{display:grid;gap:5px;font-size:.68rem}
+.classroom-selectors select,.classroom-toolbar select,.lesson-picker select,.attendance-history select{min-width:220px;height:42px;border:1px solid #c1ced7;background:#fff;color:#17364c;padding:0 12px}
+.classroom-tabs{display:flex;gap:7px;padding:18px 22px 0}
+.classroom-tabs button{border:1px solid #a8b9c5;background:transparent;color:#536d7d;padding:10px 14px;font-size:.75rem}
+.classroom-tabs button.active{background:#173e5b;color:#fff;border-color:#173e5b}
+.classroom-panel{display:none;padding:22px}
+.classroom-panel.active{display:block}
+.lesson-picker{margin-bottom:18px}
+.lesson-picker label{display:grid;gap:6px;font-size:.72rem;color:#536d7d}
+.lesson-card,.questions-card{border:1px solid #bdcad3;background:#f8fbfd;padding:22px;margin-bottom:14px}
+.lesson-card h3,.questions-card h3{font-size:1.7rem;margin:8px 0 12px}
+.lesson-actions{display:flex;gap:8px;flex-wrap:wrap}
+.lesson-actions button{border:1px solid #aebdcc;background:#eef5f8;color:#17364c;padding:8px 11px;font-size:.72rem}
+.questions-card article{border-top:1px solid #d9e3e8;padding:10px 0}
+.questions-card strong{font-size:.78rem;color:#17364c}
+.attendance-summary{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;border-bottom:1px solid #cbd7df;padding-bottom:15px}
+.attendance-summary p{margin:0;color:#657d8d;font-size:.72rem}
+.attendance-summary strong{display:block;font:600 2.5rem Georgia,serif;color:#17364c}
+.attendance-legend{display:flex;gap:12px;font-size:.72rem}
+.attendance-member{display:grid;grid-template-columns:120px 1fr 60px;align-items:center;gap:12px;padding:7px 0}
+.attendance-member span{font-weight:600;color:#17364c}
+.attendance-member strong{text-align:right;color:#17364c}
+.attendance-bar{height:8px;background:#d9e4ea}
+.attendance-bar i{display:block;height:100%;background:linear-gradient(90deg,#6ed5ad,#d9cf84)}
+.attendance-history{display:grid;grid-template-columns:1.25fr .75fr;gap:18px;margin-top:24px}
+.history-chart{height:220px;border:1px solid #c9d7df;padding:18px 10px 10px;display:flex;align-items:end;gap:8px}
+.history-chart div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:4px}
+.history-chart i{width:55%;background:linear-gradient(180deg,#72b79e,#315e76)}
+.history-chart span,.history-chart small{font-size:.58rem;color:#647b8a}
+.attendance-history label{font-size:.72rem;color:#536d7d}
+.individual-attendance{border:1px solid #c9d7df;padding:14px}
+.individual-attendance strong{font-family:Georgia,serif;font-size:1.4rem}
+.individual-attendance b{float:right;font-family:Georgia,serif;font-size:1.4rem}
+.individual-attendance div{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;clear:both;margin-top:12px}
+.individual-attendance span{display:grid;place-items:center;height:42px;background:#dbe7ed;color:#17364c}
+.individual-attendance span.present{background:#69b99a;color:#fff}
+.choir-content{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;padding:22px}
+.choir-content article{border:1px solid #becbd4;padding:24px}
+.leader-section{background:linear-gradient(145deg,#edf6fb,#dceaf4)}
+.leader-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:35px}
+.leader-grid article{border:1px solid #bacbd6;background:rgba(255,255,255,.78);padding:18px}
+.leader-art{height:390px;overflow:hidden;background:linear-gradient(145deg,#d8e5ed,#9bb3c2);display:grid;place-items:center}
+.leader-art img{width:100%;height:100%;object-fit:contain}
+.abba-art{font:400 8rem Georgia,serif;color:#c69a45;background:linear-gradient(145deg,#edf5f8,#b7ccd9)}
+.leader-grid article>span{display:block;margin-top:18px;color:#c69a45;font-size:.68rem;text-transform:uppercase;letter-spacing:.12em}
+.leader-grid h3{margin:10px 0}
+.leader-grid p{color:var(--muted)}
+
+@media(max-width:980px){
+  .hymnify-shell{grid-template-columns:220px minmax(0,1fr)}
+  .hymnify-reader{padding:32px}
+}
+@media(max-width:760px){
+  .hymnify-section{padding:70px 6%}
+  .hymnify-topline,.classroom-heading{display:block}
+  .hymnify-edition{display:block;margin-top:20px}
+  .hymnify-shell{grid-template-columns:minmax(0,1fr);width:100%;max-width:100%;min-width:0;overflow:hidden}
+  .hymnify-list,.hymnify-reader{width:100%;min-width:0}
+  .hymnify-meta,.hymnify-lyrics,.hymnify-reader h3{max-width:100%}
+  .hymnify-list{border-right:0;border-bottom:1px solid #ffffff1c}
+  .hymnify-list>div:last-child{display:flex;overflow:auto}
+  .hymnify-list button{min-width:180px}
+  .hymnify-reader{padding:26px 18px}
+  .hymnify-meta{display:block}
+  .hymnify-tabs{margin-top:12px;overflow:auto}
+  .taraneem-card summary{grid-template-columns:1fr;text-align:left}
+  .taraneem-arabic{text-align:right}
+  .taraneem-versions{grid-template-columns:1fr}
+  .taraneem-versions section{border-right:0;border-bottom:1px solid var(--line)}
+  .demo-banner{display:block;margin:-20px 0 28px}
+  .demo-banner span{display:block;margin-top:5px}
+  .classroom-toolbar{display:block}
+  .classroom-selectors{display:grid;margin-top:16px}
+  .classroom-selectors select,.classroom-toolbar select{width:100%;min-width:0}
+  .attendance-member{grid-template-columns:95px 1fr 48px}
+  .attendance-history{grid-template-columns:1fr}
+  .choir-content{grid-template-columns:1fr}
+}
 .calendar-events{border-top:1px solid var(--line);margin-top:24px;padding-top:20px}
 .calendar-events h3{font-size:1.55rem;margin-bottom:12px}
 .calendar-events summary{cursor:pointer;font-weight:600}
