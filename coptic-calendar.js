@@ -1,7 +1,8 @@
 const CopticCalendar = (() => {
   const entries = {
     "4-17": [["lukeTitle", "lukeText"], ["elijahTitle", "elijahText"]],
-    "5-22": [["antonyTitle", "antonyText"]]
+    "5-22": [["antonyTitle", "antonyText"]],
+    "4-23": [["davidTitle", "davidText"], ["timothyTitle", "timothyText"]]
   };
   function dateParts(date) {
     const formatter = new Intl.DateTimeFormat("en-US-u-ca-coptic", { month: "numeric", day: "numeric" });

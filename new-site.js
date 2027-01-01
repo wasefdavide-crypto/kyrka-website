@@ -160,11 +160,4 @@
     });
   }
 
-  const synaxEntries = $("#synaxEntries");
-  if (synaxEntries) {
-    const today = new Date();
-    synaxEntries.innerHTML = `
-      <article><span>Dagens helgon</span><h3>Helgonen för dagens koptiska datum</h3><p>Se dagens minnesdagar tillsammans med den valda koptiska kalenderdagen. Innehållet uppdateras när datumet ändras.</p></article>
-      <article><span>Kyrkohistoria</span><h3>St. Takla-synaxarium</h3><p>Den officiella St-Takla-källan används för den fullständiga dagliga listan.</p></article>`;
-  }
 })();
